@@ -365,7 +365,7 @@ Now for some more advanced stuff.
 
 In [Data](#data) you were provided an overview about Lambda's data types. But you must also be aware that Lambda has sub-typing rules, summarized by the following diagram:
 
-TBD
+![](lattice.png)
 
 Technically this is called a _partial order relationship_ among Lambda types, and the above lattice is a _Hassel diagram_.
 
