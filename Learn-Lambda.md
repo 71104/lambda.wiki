@@ -403,7 +403,9 @@ The polymorphic version was more flexible because it also allowed strings and co
 
 ### unknown
 
-You might notice `unknown` is the sub-type of everything, and wonder why. Being a sub-type of everything means you can do _everything_ on `unknown` data (use any operators on it, pass it to any function, etc.), effectively disabling the type system.
+You might notice `unknown` is the sub-type of everything, and wonder why.
+
+Being a sub-type of everything means you can do _everything_ on `unknown` data (use any operators on it, pass it to any function, etc.), **effectively disabling the type system**.
 
 The need for an `unknown` type that allows the developer to do anything is explained by the need for interaction with external APIs provided by the environment.
 
