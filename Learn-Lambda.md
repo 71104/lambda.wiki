@@ -1,6 +1,6 @@
 # Tutorial
 
-Lambda is a simple, functional, statically typed programming language that transpiles to JavaScript.
+Lambda is a simple, functional, statically typed programming language that compiles to JavaScript.
 
 You can use it to develop for both [Node](http://nodejs.org/) and the browser, or any other JavaScript environment.
 
