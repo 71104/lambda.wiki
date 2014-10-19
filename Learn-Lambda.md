@@ -216,9 +216,9 @@ And you can subsequently invoke it like this:
 (x, y -> + x y) 4 5
 ```
 
-At this point you might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying arguments to functions.
+You might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying arguments to functions.
 
-Unary operators (`!` and `~`) are one-argument functions, and binary operators (`+`, `-`, `*`, `/`, ...) are two-argument functions, meaning they technically are functions returning functions.
+Unary operators (`not` and `~`) are one-argument functions, and binary operators (`+`, `-`, `*`, `/`, ...) are two-argument functions, meaning they technically are functions returning functions.
 
 ## Let and objects
 
