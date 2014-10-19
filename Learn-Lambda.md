@@ -6,8 +6,8 @@ You can use it to develop for both [Node](http://nodejs.org/) and the browser, o
 
 ## Contents
 
-- [Introduction)](#introduction)
-- [Set up](#setup)
+- [Introduction](#introduction)
+- [Set up](#set-up)
 - [Comments](#comments)
 - [Data](#data)
 - [Operators](#operators)
