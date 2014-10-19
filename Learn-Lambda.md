@@ -4,6 +4,20 @@ Lambda is a simple, functional, statically typed programming language that trans
 
 You can use it to develop for both [Node](http://nodejs.org/) and the browser, or any other JavaScript environment.
 
+## Contents
+
+- (Introduction)[#introduction]
+- (Set up)[#setup]
+- (Comments)[#comments]
+- (Data)[#data]
+- (Operators)[#operators]
+- (Choices)[#choices]
+- (Functions)[#functions]
+- (Let and objects)[#let-and-objects]
+- (Arrays and higher order functions)[#arrays-and-higher-order-functions]
+- (To iterate is human, to recurse is divine)[#to-iterate-is-human-to-recurse-is-divine]
+- (Types)[#types]
+
 ## Introduction
 
 Some previous JavaScript development experience is needed to read this tutorial, which is mainly intended for people coming from that language.
