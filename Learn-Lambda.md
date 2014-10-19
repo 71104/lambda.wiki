@@ -389,7 +389,7 @@ So far you only learned to define functions without defining any type for their 
 x, y -> + x y
 ```
 
-These are called **polymorphic functions**, functions that accept any type and whose type is in turn computed only during invocation, when typed arguments are actually passed and the polymorphic types can be resolved.
+These are called **polymorphic functions**, functions that accept any type and whose type is in turn computed when the function is applied, so that the polymorphic types can be replaced with the types of the passed arguments.
 
 Polymorphic functions are easier to write, but argument types can indeed be specified explicitly. Example:
 
