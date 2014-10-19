@@ -399,7 +399,7 @@ x: float, y: float -> + x y
 
 In this way you put a restriction, the two arguments of our functions must be floating point numbers (or a sub-type: integer or `unknown`).
 
-The polymorphic version was more flexible because it also allowed complex numbers, for example.
+The polymorphic version was more flexible because it also allowed strings and complex numbers, for example.
 
 ### unknown
 
