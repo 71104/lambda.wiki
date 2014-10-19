@@ -17,6 +17,7 @@ You can use it to develop for both [Node](http://nodejs.org/) and the browser, o
 - [Arrays and higher order functions](#arrays-and-higher-order-functions)
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
 - [Types](#types)
+  - `[unknown](#unknown)`
 
 ## Introduction
 
@@ -370,6 +371,22 @@ Technically this is called a _partial order relationship_ among Lambda types, an
 
 Read the diagram top-to-bottom like this: `undefined` is the super-type of everything, `complex` is the super-type of `float`, `float` is the super-type of `int`, etc.
 
+The whole point of having a sub-typing relationship among types is that **every function expects a type**, and **you can only pass either that type or a sub-type**.
+
+So far you only learned to define functions without defining any type for their arguments, like this:
+
+```lambda
+x, y -> + x y
+```
+
+These are called _polymorphic functions_, functions that accept any type and whose type is in turn computed only during invocation, when typed arguments are actually passed and the polymorphic types can be resolved.
+
+But argument types can indeed be specified explicitly in Lambda. Example:
+
+```lambda
+x: int, y: int -> + x y
+```
+
 There are a few rules we cannot represent in the finite space of the diagram:
 
 1. An object type `B` is a sub-type of an object type `A` if:
@@ -379,6 +396,8 @@ There are a few rules we cannot represent in the finite space of the diagram:
    - `A'` is a sub-type of `A` (**covariance of the returned type**),
    - `B'` is a super-type of `B` (**contravariance of the argument type**),
    - `C'` is a sub-type of `C` (**covariance of the thrown type**).
+
+### `unknown`
 
 You might notice `unknown` is the sub-type of everything, and wonder why. Being a sub-type of everything means you can do _everything_ on `unknown` data (use any operators on it, pass it to any function, etc.), effectively disabling the type system.
 
