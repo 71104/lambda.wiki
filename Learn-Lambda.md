@@ -6,17 +6,17 @@ You can use it to develop for both [Node](http://nodejs.org/) and the browser, o
 
 ## Contents
 
-- (Introduction)[#introduction]
-- (Set up)[#setup]
-- (Comments)[#comments]
-- (Data)[#data]
-- (Operators)[#operators]
-- (Choices)[#choices]
-- (Functions)[#functions]
-- (Let and objects)[#let-and-objects]
-- (Arrays and higher order functions)[#arrays-and-higher-order-functions]
-- (To iterate is human, to recurse is divine)[#to-iterate-is-human-to-recurse-is-divine]
-- (Types)[#types]
+- [Introduction)](#introduction)
+- [Set up](#setup)
+- [Comments](#comments)
+- [Data](#data)
+- [Operators](#operators)
+- [Choices](#choices)
+- [Functions](#functions)
+- [Let and objects](#let-and-objects)
+- [Arrays and higher order functions](#arrays-and-higher-order-functions)
+- [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
+- [Types](#types)
 
 ## Introduction
 
