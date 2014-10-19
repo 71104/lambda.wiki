@@ -240,7 +240,7 @@ Similarly to JavaScript, array literals in Lambda are created using the square b
 [1, 2, 3]
 ```
 
-A major difference from JavaScript is that Lambda doesn't allow heterogeneous array. This expression will produce a type error:
+A major difference from JavaScript is that **Lambda doesn't allow heterogeneous arrays**. This expression will produce a type error:
 
 ```lambda
 [false, 0, 'bogus', /regex/]
