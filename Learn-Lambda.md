@@ -17,7 +17,7 @@ You can use it to develop for both [Node](http://nodejs.org/) and the browser, o
 - [Arrays and higher order functions](#arrays-and-higher-order-functions)
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
 - [Types](#types)
-  - `[unknown](#unknown)`
+  - [`unknown`](#unknown)
 
 ## Introduction
 
@@ -397,7 +397,7 @@ There are a few rules we cannot represent in the finite space of the diagram:
    - `B'` is a super-type of `B` (**contravariance of the argument type**),
    - `C'` is a sub-type of `C` (**covariance of the thrown type**).
 
-### `unknown`
+### unknown
 
 You might notice `unknown` is the sub-type of everything, and wonder why. Being a sub-type of everything means you can do _everything_ on `unknown` data (use any operators on it, pass it to any function, etc.), effectively disabling the type system.
 
