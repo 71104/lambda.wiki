@@ -47,6 +47,20 @@ The above will produce a `foo.js` file.
 
 If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might want to have a look at their respective [plugins](TBD).
 
+## Comments
+
+We will be sometimes using comments in the code snippets of this tutorial.
+
+Lambda doesn't have multi-line comments, only single-line comments and they are started by the hash symbol (`#`), much like in [Python](https://www.python.org/).
+
+This is a commented hello-world program:
+
+```lambda
+# this is a comment
+console.log 'hello, world!'
+# this is another one
+```
+
 ## Data
 
 The data types that can be handled by a Lambda program are very similar to JavaScript's ones, the reason being Lambda programs must be able to interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
