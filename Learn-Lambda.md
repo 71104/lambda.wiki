@@ -172,7 +172,7 @@ TBD
 
 ## [To iterate is human, to recurse is divine](https://quotabl.es/quotes/50349)
 
-If you look at [Functions](#Functions) you will notice we only talked about anonymous functions. Lambda's syntax to define a function simply doesn't have a place to put the function's name.
+If you look at [Functions](#functions) you will notice we only talked about anonymous functions. Lambda's syntax to define a function simply doesn't have a place to put the function's name.
 
 We can use the `let` statement to assign the function to a variable so that we can later call it by name, like this:
 
