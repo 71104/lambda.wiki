@@ -88,7 +88,7 @@ A closure is a function reference. The reason closures are listed as a data type
 This is what you do, for example, when you register an event handler in [jQuery](http://jquery.com/):
 
 ```javascript
-$('button#my-button').on('click', function () {
+$('button#my-button').on('click', function (event) {
 	window.alert('Clicked!');
 });
 ```
@@ -102,7 +102,26 @@ You would write that in Lambda in this way:
 	window.alert 'Clicked!'
 ```
 
-See the next section for more information about functions.
+See [Functions](#functions) for more information about functions.
+
+## Operators
+
+Now that you have data you can perform operations on it.
+
+Lambda mostly provides the same operators as JavaScript, the main difference being that **Lambda uses [Polish notation](http://en.wikipedia.org/wiki/Polish_notation)**.
+
+For example, this is how you write `3 + 2 * 5` in Lambda:
+
+```lambda
++ 3 (* 2 5)
+```
+
+Here is the full table of Lambda operators:
+
+| Operator | Description | JavaScript equivalent |
+| -------- | ----------- | --------------------- |
+
+TBD
 
 ## Functions
 
@@ -139,7 +158,7 @@ console.log 5
 
 Or any other API provided by the environment: [Node APIs](http://nodejs.org/api/), [DOM APIs](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model), [jQuery](http://api.jquery.com/), [AngularJS](https://docs.angularjs.org/api), ... pick your favorite.
 
-If you want to implement a function that receives more than one argument you can define a function returning a function. For example, you can define a two-argument `sum` function that computes the sum of two numbers in this way:
+If you want to implement a function that receives more than one argument you can define a function returning a function. For example, this is how you define a two-argument function that computes the sum of two numbers:
 
 ```lambda
 x -> y -> + x y
@@ -156,10 +175,12 @@ And you can subsequently invoke it like this:
 
 ```lambda
 # adding up 4 and 5
-(x -> y -> + x y) 4 5
+(x, y -> + x y) 4 5
 ```
 
-TBD
+At this point you might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying arguments to functions.
+
+Unary operators (`!` and `~`) are one-argument functions, and binary operators (`+`, `-`, `*`, `/`, ...) are two-argument functions, meaning they technically are functions returning functions.
 
 ## Let and objects
 
