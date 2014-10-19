@@ -8,21 +8,19 @@ You can use it to develop for both [Node](http://nodejs.org/) and the browser, o
 
 Some previous JavaScript development experience is needed to read this tutorial, which is mainly intended for people coming from that language.
 
-The name "Lambda" comes from the [lambda calculus](http://en.wikipedia.org/wiki/Lambda_calculus). Basically, Lambda is a polymorphic lambda calculus with a [Hindley-Milner type system](http://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system).
-
-Advocates might object polymorphic lambda calculus is generally not Turing-complete (meaning its computational power is limited and not every program can be written in it). To solve this problem Lambda provides a `fix` keyword that evaluates to the [Z combinator](http://en.wikipedia.org/wiki/Fixed-point_combinator#Strict_fixed_point_combinator) and is arbitrarily typed to `(T => T) => T`.
+The name "Lambda" comes from the [lambda calculus](http://en.wikipedia.org/wiki/Lambda_calculus), which Lambda is derived from.
 
 ## Set up
 
 Prerequisites: [Node.js](http://nodejs.org/).
 
-Use the following command to install and start Lambda:
+Use the following command to install Lambda:
 
 ```bash
 $ sudo npm i -g lambda
 ```
 
-You must not specify `sudo` if you are on Windows of course.
+Of course you must not specify `sudo` if you are on a Windows shell.
 
 After a successful installation you can start the Lambda evaluator using the `lambda` command:
 
@@ -38,6 +36,16 @@ Type a simple expression to test everything is working correctly:
 hello, world!
 > 
 ```
+
+To _compile_ a Lambda file into JavaScript, instead, launch the lambda command followed by a file path, e.g.:
+
+```bash
+$ lambda foo.lambda
+```
+
+The above will produce a `foo.js` file.
+
+If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might want to have a look at their respective [plugins](TBD).
 
 ## Data
 
