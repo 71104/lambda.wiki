@@ -389,7 +389,7 @@ So far you only learned to define functions without defining any type for their 
 x, y -> + x y
 ```
 
-These are called _polymorphic functions_, functions that accept any type and whose type is in turn computed only during invocation, when typed arguments are actually passed and the polymorphic types can be resolved.
+These are called **polymorphic functions**, functions that accept any type and whose type is in turn computed only during invocation, when typed arguments are actually passed and the polymorphic types can be resolved.
 
 Polymorphic functions are easier to write, but argument types can indeed be specified explicitly. Example:
 
@@ -407,4 +407,6 @@ You might notice `unknown` is the sub-type of everything, and wonder why. Being 
 
 The need for an `unknown` type that allows the developer to do anything is explained by the need for interaction with external APIs provided by the environment.
 
-The JavaScript world is growing at an extremely fast pace today and there are new APIs everyday. Unfortunately, JavaScript is not strictly typed and creating those APIs doesn't require to give them _types_. Trying to provide those types ourselves, doing that for every possible reusable piece of JavaScript code in the world, and keeping the types up to date with them would be foolish, and I'm not that fan of Steve Jobs. So the best solution is to allow Lambda developers to do anything with their favorite JavaScript API.
+The JavaScript world is growing at an extremely fast pace today and there are new APIs everyday. Unfortunately, JavaScript is not strictly typed and creating those APIs doesn't require the authors to give them _types_.
+
+Trying to provide those types ourselves, doing that for every possible reusable piece of JavaScript code in the world, and keeping the types up to date with them would be foolish, and I'm not that fan of Steve Jobs. So the best solution is to allow Lambda developers to do anything with their favorite JavaScript API.
