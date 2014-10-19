@@ -35,7 +35,7 @@ Use the following command to install Lambda:
 $ sudo npm i -g lambda
 ```
 
-Of course you must not specify `sudo` if you are on a Windows shell.
+Of course you must not specify `sudo` if you are on a Windows command prompt.
 
 After a successful installation you can start the Lambda evaluator using the `lambda` command:
 
