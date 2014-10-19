@@ -277,7 +277,7 @@ console.log (factorial 5)
 
 But nope, it won't work; the `let` statement will definitely not allow you to use the defined name outside of the `in` part, so you can't use it in the initialization expression.
 
-The predefined `fix` function solves the problem allowing one to build recursive functions. All we need to do is to define a function that receive its... "recursive version" as its first argument. `fix` will do the rest and pass the recursive function to our first argument.
+The predefined `fix` function solves the problem allowing one to build recursive functions. All we need to do is to define a function that receives its... "recursive version" as its first argument. `fix` will do the rest and pass the recursive function to our first argument.
 
 Example:
 
