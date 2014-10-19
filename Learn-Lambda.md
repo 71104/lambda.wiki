@@ -302,6 +302,8 @@ which will definitely work.
 
 `fix` is a so-called "fixed point combinator". If you are curious about how it works you can find more information [here](http://en.wikipedia.org/wiki/Y_combinator).
 
+![](Recursive_shades.gif)
+
 Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? Well, as far as I know [Paul Graham](http://www.paulgraham.com/), its founder, is very passionate about functional programming. :)
 
 ## Types
