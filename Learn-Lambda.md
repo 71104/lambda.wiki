@@ -123,6 +123,26 @@ Here is the full table of Lambda operators:
 
 TBD
 
+## Choices
+
+Sometimes in our lives we have to make them.
+
+The syntax of the if-then-else statement in Lambda is pretty straightforward:
+
+```lambda
+if <condition>
+then <result1>
+else <result2>
+```
+
+Example:
+
+```lambda
+if = 'secret' (window.prompt 'Enter your password here:')  # if the entered password is 'secret'...
+then window.alert 'Yup, that's it.'                        # ... then alert this
+else window.alert 'No way, man.'                           # ... otherwise alert that
+```
+
 ## Functions
 
 This is how you write a simple function in Lambda:
