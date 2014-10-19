@@ -356,8 +356,32 @@ which will definitely work.
 
 ![](Recursive_shades.gif)
 
-Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? Well, as far as I know [Paul Graham](http://www.paulgraham.com/), its founder, is very passionate about functional programming. :)
+Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? Well, as far as I know, [Paul Graham](http://www.paulgraham.com/), its founder, is very passionate about functional programming.
 
 ## Types
 
+Now for some more advanced stuff.
+
+In [Data](#data) you were provided an overview about Lambda's data types. But you must also be aware that Lambda has sub-typing rules, summarized by the following diagram:
+
 TBD
+
+Technically this is called a _partial order relationship_ among Lambda types, and the above lattice is a _Hassel diagram_.
+
+Read the diagram top-to-bottom like this: `undefined` is the super-type of everything, `complex` is the super-type of `float`, `float` is the super-type of `int`, etc.
+
+There are a few rules we cannot represent in the finite space of the diagram:
+
+1. An object type `B` is a sub-type of an object type `A` if:
+   - `B` contains at least all the fields `A` contains, and
+   - each field of `A` is a super-type of the corresponding field in `B`.
+2. A function type `A' => B' throws C'` is a sub-type of a function type `A => B throws C` if:
+   - `A'` is a sub-type of `A` (**covariance of the returned type**),
+   - `B'` is a super-type of `B` (**contravariance of the argument type**),
+   - `C'` is a sub-type of `C` (**covariance of the thrown type**).
+
+You might notice `unknown` is the sub-type of everything, and wonder why. Being a sub-type of everything means you can do _everything_ on `unknown` data (use any operators on it, pass it to any function, etc.), effectively disabling the type system.
+
+The need for an `unknown` type that allows the developer to do anything is explained by the need for interaction with external APIs provided by the environment.
+
+The JavaScript world is growing at an extremely fast pace today and there are new APIs everyday. Unfortunately, JavaScript is not strictly typed and creating those APIs doesn't require to give them _types_. Trying to provide those types ourselves, doing that for every possible reusable piece of JavaScript code in the world, and keeping the types up to date with them would be foolish, and I'm not that fan of Steve Jobs. So the best solution is to allow Lambda developers to do anything with their favorite JavaScript API.
