@@ -367,7 +367,7 @@ In [Data](#data) you were provided an overview about Lambda's data types. But yo
 
 ![](lattice.png)
 
-Technically this is called a _partial order relationship_ among Lambda types, and the above lattice is a _Hassel diagram_.
+Technically this is called a _partial order relationship_ among Lambda types, and the above lattice is a _[Hasse diagram](http://en.wikipedia.org/wiki/Hasse_diagram)_.
 
 Read the diagram top-to-bottom like this: `undefined` is the super-type of everything, `complex` is the super-type of `float`, `float` is the super-type of `int`, etc.
 
