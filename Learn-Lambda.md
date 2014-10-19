@@ -160,7 +160,7 @@ Here is the full table of Lambda operators:
 
 Sometimes in our lives we have to make them.
 
-The syntax of the if-then-else statement in Lambda is pretty straightforward:
+The syntax of the **if-then-else** statement in Lambda is pretty straightforward:
 
 ```lambda
 if <condition>
