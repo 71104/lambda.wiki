@@ -49,7 +49,7 @@ If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might 
 
 ## Data
 
-The data types that can be handled by a Lambda program are very similar to JavaScript's ones, the reason being Lambda programs must be able to interact with JavaScript API provided by the environment (browser, [Node](http://nodejs.org/), etc.).
+The data types that can be handled by a Lambda program are very similar to JavaScript's ones, the reason being Lambda programs must be able to interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
 
 But there are some differences. First difference: **all the data in Lambda is immutable**. And believe me, if you are going to spend all your life reading and writing code you are going to thank me.
 
@@ -69,7 +69,7 @@ Here's the full table of data types you will be dealing with while developing in
 | Arrays                 | `T*`        | Sequences of many elements of the same type                    |
 | Closures               | `T => T`    | Function references                                            |
 
-Closures are function references. The reason they are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming) and as such it has first-class functions, which means you can pass functions as parameters to other functions or return one as a the result of another function.
+A closure is a function reference. The reason closures are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming), and as such it has first-class functions. This means you can pass functions as parameters to other functions or return a function as the result of another function.
 
 This is what you do, for example, when you register an event handler in [jQuery](http://jquery.com/):
 
@@ -106,6 +106,43 @@ We could write that in JavaScript like this:
 function (x) {
 	return x;
 }
+```
+
+To call a one-argument function simply write the function and the value for the argument next to it:
+
+```lambda
+# this returns 5
+(x -> x) 5
+```
+
+This is called an "application", as in "_applying_ an argument to a function".
+
+You can of course do something more useful than using the identity function. For example you can call the `log` method of the `console` global object:
+
+```lambda
+console.log 5
+```
+
+Or any other API provided by the environment: [Node APIs](http://nodejs.org/api/), [DOM APIs](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model), [jQuery](http://api.jquery.com/), [AngularJS](https://docs.angularjs.org/api), ... pick your favorite.
+
+If you want to implement a function that receives more than one argument you can define a function returning a function. For example, you can define a two-argument `sum` function that computes the sum of two numbers in this way:
+
+```lambda
+x -> y -> + x y
+```
+
+Fortunately Lambda provides syntactic sugar for that. You can simply write:
+
+```lambda
+# completely equivalent to the previous
+x, y -> + x y
+```
+
+And you can subsequently invoke it like this:
+
+```lambda
+# adding up 4 and 5
+(x -> y -> + x y) 4 5
 ```
 
 TBD
