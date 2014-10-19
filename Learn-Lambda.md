@@ -371,22 +371,6 @@ Technically this is called a _partial order relationship_ among Lambda types, an
 
 Read the diagram top-to-bottom like this: `undefined` is the super-type of everything, `complex` is the super-type of `float`, `float` is the super-type of `int`, etc.
 
-The whole point of having a sub-typing relationship among types is that **every function expects a type**, and **you can only pass either that type or a sub-type**.
-
-So far you only learned to define functions without defining any type for their arguments, like this:
-
-```lambda
-x, y -> + x y
-```
-
-These are called _polymorphic functions_, functions that accept any type and whose type is in turn computed only during invocation, when typed arguments are actually passed and the polymorphic types can be resolved.
-
-But argument types can indeed be specified explicitly in Lambda. Example:
-
-```lambda
-x: int, y: int -> + x y
-```
-
 There are a few rules we cannot represent in the finite space of the diagram:
 
 1. An object type `B` is a sub-type of an object type `A` if:
@@ -396,6 +380,26 @@ There are a few rules we cannot represent in the finite space of the diagram:
    - `A'` is a sub-type of `A` (**covariance of the returned type**),
    - `B'` is a super-type of `B` (**contravariance of the argument type**),
    - `C'` is a sub-type of `C` (**covariance of the thrown type**).
+
+Roughly said, the whole point of having a sub-typing relationship among types is that **every function expects a type**, and **you can only pass either that type or a sub-type**.
+
+So far you only learned to define functions without defining any type for their arguments, like this:
+
+```lambda
+x, y -> + x y
+```
+
+These are called _polymorphic functions_, functions that accept any type and whose type is in turn computed only during invocation, when typed arguments are actually passed and the polymorphic types can be resolved.
+
+Polymorphic functions are easier to write, but argument types can indeed be specified explicitly. Example:
+
+```lambda
+x: float, y: float -> + x y
+```
+
+In this way you put a restriction, the two arguments of our functions must be floating point numbers (or a sub-type: integer or `unknown`).
+
+The polymorphic version was more flexible because it also allowed complex numbers, for example.
 
 ### unknown
 
