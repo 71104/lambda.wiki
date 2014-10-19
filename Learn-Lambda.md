@@ -118,10 +118,28 @@ For example, this is how you write `3 + 2 * 5` in Lambda:
 
 Here is the full table of Lambda operators:
 
-| Operator | Description | JavaScript equivalent |
-| -------- | ----------- | --------------------- |
-
-TBD
+| Operator | Description              | JavaScript equivalent |
+| -------- | ------------------------ | --------------------- |
+| `+`      | Binary plus              | `+`                   |
+| `-`      | Binary minus             | `-`                   |
+| `*`      | Multiplication           | `*`                   |
+| `/`      | Division                 | `/`                   |
+| `**`     | Power                    | `Math.pow`            |
+| `%`      | Modulus                  | `%`                   |
+| `=`      | Comparison               | `===`                 |
+| `!=`     | Negated comparison       | `!==`                 |
+| `<`      | Less than                | `<`                   |
+| `<=`     | Less than or equal to    | `<=`                  |
+| `>`      | Greater than             | `>`                   |
+| `>=`     | Greater than or equal to | `>=`                  |
+| `&`      | Bitwise AND              | `&`                   |
+| `|`      | Bitwise OR               | `|`                   |
+| `^`      | Bitwise XOR              | `^`                   |
+| `~`      | Bitwise NOT              | `~`                   |
+| `and`    | Logical AND              | `&&`                  |
+| `or`     | Logical OR               | `||`                  |
+| `xor`    | Logical XOR              | _none_                |
+| `not`    | Logical NOT              | `!`                   |
 
 ## Choices
 
