@@ -239,8 +239,6 @@ Unary operators (`not` and `~`) are one-argument functions, and binary operators
 
 The `let` statement allows you to assign values to variables before they are used.
 
-Note: while this might seem an obvious requirement of any mainstream programming language, it is not so obvious in pure lambda calculus, where variables are only defined as function arguments and their value is therefore assigned later, when the function is invoked.
-
 Here is an example `let` statement:
 
 ```lambda
