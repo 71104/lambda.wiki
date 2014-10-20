@@ -172,7 +172,7 @@ Example:
 
 ```lambda
 if = 'secret' (window.prompt 'Enter your password here:')  # if the entered password is 'secret'...
-then window.alert 'Yup, that's it.'                        # ... then alert this
+then window.alert 'Yup, that\'s it.'                        # ... then alert this
 else window.alert 'No way, man.'                           # ... otherwise alert that
 ```
 
