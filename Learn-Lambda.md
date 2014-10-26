@@ -286,6 +286,35 @@ console.dir user
 
 The above example will print something like `{ name: { first: 'John', last: 'Doe' }, age: 35, sex: 'M' }`, which is a JavaScript object containing some fields, including a nested object with other fields.
 
+## Exceptions
+
+Any value may be thrown (and possibly caught) as an exception.
+
+Throwing an exception in Lambda is as easy as:
+
+```lambda
+throw Error 'The error xyz happened.'
+```
+
+Where `Error` is JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) constructor.
+
+You can then refer to a thrown value inside a `catch` expression using the `error` keyword, like this:
+
+```lambda
+try <expression-that-might-throw>
+catch console.dir error
+```
+
+You might also want to add a `finally` clause:
+
+```lambda
+try <expression-that-might-throw>
+catch console.dir error
+finally console.log 'This is printed anyway.'
+```
+
+Remember that, just like in JavaScript, `catch` expressions cannot differentiate among different types of exceptions. A `catch` expression catches anything the corresponding `try` expression may throw.
+
 ## Arrays and higher order functions
 
 Similarly to JavaScript, array literals in Lambda are created using the square bracket syntax. Example:
