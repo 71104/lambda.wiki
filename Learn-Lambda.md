@@ -14,6 +14,7 @@ You can use it to develop for both [Node](http://nodejs.org/) and the browser, o
 - [Choices](#choices)
 - [Functions](#functions)
 - [Let and objects](#let-and-objects)
+- [Exceptions](#exceptions)
 - [Arrays and higher order functions](#arrays-and-higher-order-functions)
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
 - [Types](#types)
