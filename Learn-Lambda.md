@@ -321,7 +321,7 @@ try <expression-that-might-throw>
 finally console.log 'This is always printed.'
 ```
 
-Remember that, just like in JavaScript, `catch` expressions cannot differentiate among different types of exceptions. A `catch` expression catches anything the corresponding `try` expression may throw.
+Remember that, just like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
 
 ## Arrays and higher order functions
 
