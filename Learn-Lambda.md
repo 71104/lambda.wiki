@@ -141,6 +141,9 @@ Here is the full table of Lambda operators:
 | `/`      | Division                 | `/`                   |
 | `**`     | Power                    | `Math.pow`            |
 | `%`      | Modulus                  | `%`                   |
+| `<<`     | Left shift               | `<<`                  |
+| `>>`     | Right shift              | `>>`                  |
+| `>>>`    | Unsigned right shift     | `>>>`                 |
 | `=`      | Comparison               | `===`                 |
 | `!=`     | Negated comparison       | `!==`                 |
 | `<`      | Less than                | `<`                   |
