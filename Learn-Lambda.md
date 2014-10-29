@@ -294,10 +294,14 @@ Any value may be thrown (and possibly caught) as an exception.
 Throwing an exception in Lambda is as easy as:
 
 ```lambda
-throw Error 'The error xyz happened.'
+throw 'The error xyz happened.'
 ```
 
-Where `Error` is JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) constructor.
+Using JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) is definitely suggested because it will give you extra information such as the stack trace to the point the exception was thrown, so you will more likely do this:
+
+```lambda
+throw Error 'The error xyz happened.'
+```
 
 You can then refer to a thrown value inside a `catch` expression using the `error` keyword, like this:
 
