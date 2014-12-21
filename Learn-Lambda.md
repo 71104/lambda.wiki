@@ -95,7 +95,7 @@ Here's the full table of data types you will be dealing with while developing in
 | Integers               | `int`       | Signed integer numbers                                         |
 | Strings                | `string`    | Sequences of Unicode characters                                |
 | Regular expressions    | `regex`     | [Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) implemented by JavaScript |
-| Objects                |             | Aggregates of other types                                      |
+| Objects                |             | Aggregations of other types                                    |
 | Arrays                 | `T*`        | Sequences of many elements of the same type                    |
 | Closures               | `T => T`    | Function references                                            |
 
@@ -289,7 +289,7 @@ The above example will print something like `{ name: { first: 'John', last: 'Doe
 
 ## Exceptions
 
-Any value may be thrown (and possibly caught) as an exception.
+Any [value](#data) may be thrown (and possibly caught) as an exception.
 
 Throwing an exception in Lambda is as easy as:
 
