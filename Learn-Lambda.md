@@ -48,7 +48,7 @@ $ lambda
 Type a simple expression to test everything is working correctly:
 
 ```bash
-> console.log 'hello, world!'
+> console.log "hello, world!"
 hello, world!
 > 
 ```
@@ -73,7 +73,7 @@ This is a commented hello-world program:
 
 ```lambda
 # this is a comment
-console.log 'hello, world!'
+console.log "hello, world!"
 # this is another one
 ```
 
@@ -104,8 +104,8 @@ A closure is a function reference. The reason closures are listed as a data type
 This is what you do, for example, when you register an event handler in [jQuery](http://jquery.com/):
 
 ```javascript
-$('button#my-button').on('click', function (event) {
-	window.alert('Clicked!');
+$("button#my-button").on("click", function (event) {
+	window.alert("Clicked!");
 });
 ```
 
@@ -114,8 +114,8 @@ You are passing a function (reference) as the second argument to the `on` functi
 You would write that in Lambda in this way:
 
 ```lambda
-($ 'button#my-button').on 'click' event ->
-	window.alert 'Clicked!'
+($ "button#my-button").on "click" event ->
+	window.alert "Clicked!"
 ```
 
 See [Functions](#functions) for more information about functions.
@@ -175,9 +175,9 @@ else <result2>
 Example:
 
 ```lambda
-if = 'secret' (window.prompt 'Enter your password here:')  # if the entered password is 'secret'...
-then window.alert 'Yup, that\'s it.'                       # ... then alert this
-else window.alert 'No way, man.'                           # ... otherwise alert that
+if = "secret" (window.prompt "Enter your password here:")  # if the entered password is "secret"...
+then window.alert "Yup, that's it."                        # ... then alert this
+else window.alert "No way, man."                           # ... otherwise alert that
 ```
 
 ## Functions
@@ -246,13 +246,13 @@ The `let` statement allows you to assign values to variables before they are use
 Here is an example `let` statement:
 
 ```lambda
-let s = 'hello, world!' in console.log s
+let s = "hello, world!" in console.log s
 ```
 
 In JavaScript, this is equivalent to:
 
 ```javascript
-var s = 'hello, world!';
+var s = "hello, world!";
 console.log(s);
 ```
 
@@ -278,10 +278,10 @@ The `let` statement can also be used to define objects. If the name of the varia
 Example:
 
 ```lambda
-let user.name.first = 'John',
-	user.name.last = 'Doe',
+let user.name.first = "John",
+	user.name.last = "Doe",
 	user.age = 35,
-	user.sex = 'M' in
+	user.sex = "M" in
 console.dir user
 ```
 
@@ -315,14 +315,14 @@ You might also want to add a `finally` clause:
 ```lambda
 try <expression-that-might-throw>
 catch console.dir error
-finally console.log 'This is printed anyway.'
+finally console.log "This is printed anyway."
 ```
 
 Or omit the `catch` part:
 
 ```lambda
 try <expression-that-might-throw>
-finally console.log 'This is always printed.'
+finally console.log "This is always printed."
 ```
 
 Remember that, just like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
@@ -338,7 +338,7 @@ Similarly to JavaScript, array literals in Lambda are created using the square b
 A major difference from JavaScript is that **Lambda doesn't allow heterogeneous arrays**. This expression will produce a type error:
 
 ```lambda
-[false, 0, 'bogus', /regex/]
+[false, 0, "bogus", /regex/]
 ```
 
 Lambda arrays have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `forEach`, `filter`, `map`, `reduce`, `every`, and `some`.
