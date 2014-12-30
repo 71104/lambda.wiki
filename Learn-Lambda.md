@@ -4,6 +4,8 @@ Lambda is a simple, functional, statically typed programming language that compi
 
 You can use it to develop for both [Node](http://nodejs.org/) and the browser, or any other JavaScript environment.
 
+You can also integrate the Lambda interpreter and transpiler in your own JavaScript application: Lambda is written in pure JavaScript and does not have any dependencies.
+
 ## Contents
 
 - [Introduction](#introduction)
@@ -36,9 +38,9 @@ Use the following command to install Lambda:
 $ sudo npm i -g lambda
 ```
 
-Of course you must not specify `sudo` if you are on a Windows command prompt.
+Of course you need not specify `sudo` if you are on a Windows command prompt.
 
-After a successful installation you can start the Lambda evaluator using the `lambda` command:
+After a successful installation you can start the Lambda interpreter using the `lambda` command:
 
 ```bash
 $ lambda
@@ -50,8 +52,11 @@ Type a simple expression to test everything is working correctly:
 ```bash
 > console.log "hello, world!"
 hello, world!
+undefined
 > 
 ```
+
+The first line is the `hello, world!` message printed by the `console.log` call; the second line reports the return value of the typed expression (the `console.log` method returns `undefined`).
 
 To _compile_ a Lambda file into JavaScript, instead, launch the lambda command followed by a file path, e.g.:
 
@@ -67,7 +72,7 @@ If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might 
 
 We will be sometimes using comments in the code snippets of this tutorial.
 
-Lambda doesn't have multi-line comments, only single-line comments and they are started by the hash symbol (`#`), much like in [Python](https://www.python.org/).
+Lambda doesn't have multi-line comments, only single-line ones, and they are started by the hash symbol (`#`), like in [Python](https://www.python.org/).
 
 This is a commented hello-world program:
 
@@ -79,9 +84,9 @@ console.log "hello, world!"
 
 ## Data
 
-The data types that can be handled by a Lambda program are very similar to JavaScript's ones, the reason being Lambda programs must be able to interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
+The data types that can be handled by a Lambda program are very similar to JavaScript's ones, the reason being that Lambda programs must be able to interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
 
-But there are some differences. First difference: **all the data in Lambda is immutable**. And believe me, if you are going to spend all your life reading and writing code you are going to thank me.
+But there are some differences. First difference: **all the data in Lambda is immutable**. For the rationale behind this and many other design choices, you can read [Discourse](Discourse).
 
 Here's the full table of data types you will be dealing with while developing in Lambda (_T_ indicates a generic type):
 
@@ -101,7 +106,7 @@ Here's the full table of data types you will be dealing with while developing in
 
 A closure is a function reference. The reason closures are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming), and as such it has first-class functions. This means you can pass functions as parameters to other functions or return a function as the result of another function.
 
-This is what you do, for example, when you register an event handler in [jQuery](http://jquery.com/):
+This is what you do in JavaScript, for instance, when you register [jQuery](http://jquery.com/) event handler:
 
 ```javascript
 $("button#my-button").on("click", function (event) {
