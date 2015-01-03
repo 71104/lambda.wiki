@@ -106,7 +106,7 @@ Here's the full table of data types you will be dealing with while developing in
 
 A closure is a function reference. The reason closures are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming), and as such it has first-class functions. This means you can pass functions as parameters to other functions or return a function as the result of another function.
 
-This is what you do in JavaScript, for instance, when you register [jQuery](http://jquery.com/) event handler:
+This is what you do in JavaScript, for instance, when you register a [jQuery](http://jquery.com/) event handler:
 
 ```javascript
 $("button#my-button").on("click", function (event) {
