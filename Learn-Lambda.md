@@ -334,16 +334,16 @@ Remember that, just like in JavaScript, **`catch` expressions cannot differentia
 
 ## Arrays and higher order functions
 
-Similarly to JavaScript, array literals in Lambda are created using the square bracket syntax. Example:
+Array literals in Lambda are defined including a list of expression in curly braces:
 
 ```lambda
-[1, 2, 3]
+{ 1, 2, 3 }
 ```
 
 A major difference from JavaScript is that **Lambda doesn't allow heterogeneous arrays**. This expression will produce a type error:
 
 ```lambda
-[false, 0, "bogus", /regex/]
+{ false, 0, "bogus", /regex/ }
 ```
 
 Lambda arrays have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `sort`, `forEach`, `filter`, `map`, `reverse`, `reduce`, `every`, and `some`.
