@@ -334,7 +334,7 @@ Remember that, just like in JavaScript, **`catch` expressions cannot differentia
 
 ## Arrays and higher order functions
 
-Array literals in Lambda are defined including a list of expression in curly braces:
+Array literals in Lambda are defined including a list of expressions in curly braces:
 
 ```lambda
 { 1, 2, 3 }
