@@ -58,13 +58,21 @@ undefined
 
 The first line is the `hello, world!` message printed by the `console.log` call; the second line reports the return value of the typed expression (the `console.log` method returns `undefined`).
 
-To _compile_ a Lambda file into JavaScript, instead, launch the lambda command followed by a file path, e.g.:
+You can also redirect the standard streams of the `lambda` program, like this:
 
 ```bash
-$ lambda foo.lambda
+$ lambda < foo.lambda
 ```
 
-The above will produce a `foo.js` file.
+This allows you to write Lambda source files of more than one line.
+
+To _compile_ a Lambda file into a JavaScript file, specify the `-c` option:
+
+```bash
+$ lambda -c < foo.lambda > foo.js
+```
+
+The above will produce a `foo.js` JavaScript file.
 
 If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might want to have a look at their respective [plugins](TBD).
 
