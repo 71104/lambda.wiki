@@ -354,7 +354,7 @@ A major difference from JavaScript is that **Lambda doesn't allow heterogeneous 
 { false, 0, "bogus", /regex/ }
 ```
 
-Lambda arrays have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `sort`, `forEach`, `filter`, `map`, `reverse`, `reduce`, `every`, and `some`.
+Lambda arrays have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `concat`, `join`, `indexOf`, `lastIndexOf`, `sort`, `forEach`, `filter`, `map`, `reverse`, `reduce`, `reduceRight`, `every`, and `some`.
 
 TBD
 
