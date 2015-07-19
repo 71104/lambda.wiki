@@ -509,6 +509,6 @@ hello 3
 closure
 ```
 
-The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see the [introduction](#introduction)). The result is a closure because this is what the `main` monad produces to work correctly.
+The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see "[Set up](#set-up)"). The result is a closure because this is what the `main` monad produces to work correctly.
 
 This extra `closure` print will not appear when the program is compiled and then run in a JavaScript interpreter.
