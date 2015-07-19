@@ -21,6 +21,7 @@ You can also integrate the Lambda interpreter and transpiler in your own JavaScr
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
 - [Types](#types)
   - [`unknown`](#unknown)
+- [Doing many things](#doing-many-things)
 
 ## Introduction
 
@@ -471,3 +472,38 @@ The need for an `unknown` type that allows the developer to do anything is expla
 The JavaScript world is growing at an extremely fast pace today and there are new APIs everyday. Unfortunately, JavaScript is not strictly typed and creating those APIs doesn't require the authors to give them _types_.
 
 Trying to provide those types ourselves, doing it for every possible reusable piece of JavaScript code in the world, and keeping the types up to date with them would be foolish, and I'm not that fan of Steve Jobs. So the best solution is to allow Lambda developers to do anything with their favorite JavaScript API.
+
+## Doing many things
+
+As you might have noticed, each Lambda program may only be made up of exactly one expression. This expression can span whatever number of lines of code and can include several different statements, including `let`, `if`, or `try`, but there can be only one.
+
+So what can you do if, for example, all you want to do is three consecutive console prints, like in the following JavaScript program?
+
+```javascript
+console.log('hello 1');
+console.log('hello 2');
+console.log('hello 3');
+```
+
+This can be achieved in several ways in Lambda, the suggested one is definitely using a basic [monad](https://en.wikipedia.org/wiki/Monad_(functional_programming)).
+
+Our monad will be a function called `main` that allows us to apply an indefinite number of arguments. Each argument can be the result of an expression that we can compute in place, so that we can compute any number of expressions (instead of just one) in our program.
+
+In short:
+
+```lambda
+let main = fix f, x -> f in
+
+main
+	(console.log "hello 1")
+	(console.log "hello 2")
+	(console.log "hello 3")
+```
+
+And the output, as expected, will be:
+
+```
+hello 1
+hello 2
+hello 3
+```
