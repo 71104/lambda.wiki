@@ -489,7 +489,7 @@ This can be achieved in several ways in Lambda, the suggested one is definitely 
 
 Our monad will be a function called `main` that allows us to apply an indefinite number of arguments. Each argument can be the result of an expression that we can compute in place, so that we can compute any number of expressions (instead of just one) in our program.
 
-In short:
+In code:
 
 ```lambda
 let main = fix f, x -> f in
@@ -509,4 +509,6 @@ hello 3
 closure
 ```
 
-The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see the [introduction](#introduction)). The result is a closure because this is what the `main` monad produces to work correctly. The extra `closure` print will not appear when the program is compiled and then run in a JavaScript interpreter.
+The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see the [introduction](#introduction)). The result is a closure because this is what the `main` monad produces to work correctly.
+
+This extra `closure` print will not appear when the program is compiled and then run in a JavaScript interpreter.
