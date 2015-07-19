@@ -500,10 +500,13 @@ main
 	(console.log "hello 3")
 ```
 
-And the output, as expected, will be:
+Yet, if run in the interpreter, the output of this program will be slightly different from what is expected:
 
 ```
 hello 1
 hello 2
 hello 3
+closure
 ```
+
+The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see the [introduction](#introduction)). The result is a closure because this is what the `main` monad produces to work correctly. The extra `closure` print will not appear when the program is compiled and then run in a JavaScript interpreter.
