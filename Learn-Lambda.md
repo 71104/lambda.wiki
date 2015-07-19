@@ -373,13 +373,16 @@ That's great, but what if we need to implement a *recursive* function, that is a
 
 We need to use its name inside its body.
 
-Let's try, for example, to implement a recursive version of the [factorial](http://en.wikipedia.org/wiki/Factorial) function. Let's try to compute and print the factorial of 5 (120). You might think of this:
+As a basic example we might want to implement a recursive version of the [factorial](http://en.wikipedia.org/wiki/Factorial) function.
+
+If we wanted to compute and print the factorial of 5 (which is 120) we might think of this:
 
 ```lambda
 let factorial = n ->
 	if < n 1
 	then 1
 	else * n (factorial (- n 1)) in
+
 console.log (factorial 5)
 ```
 
@@ -390,10 +393,10 @@ The predefined `fix` function solves the problem allowing one to build recursive
 Example:
 
 ```lambda
-fix f, n ->
+fix factorial, n ->
 	if < n 1
 	then 1
-	else * n (f (- n 1))
+	else * n (factorial (- n 1))
 ```
 
 Now we can write this:
@@ -403,6 +406,7 @@ let factorial = fix f, n ->
 	if < n 1
 	then 1
 	else * n (f (- n 1)) in
+
 console.log (factorial 5)
 ```
 
@@ -412,7 +416,7 @@ which will definitely work.
 
 ![](Recursive_shades.gif)
 
-Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? Well, as far as I know, [Paul Graham](http://www.paulgraham.com/), its founder, is very passionate about functional programming.
+Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? As far as I know, [Paul Graham](http://www.paulgraham.com/), its founder, is passionate about functional programming.
 
 ## Types
 
