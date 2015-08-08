@@ -316,7 +316,7 @@ The above will print `hello!`.
 Just like JavaScript, Lambda lets you access other fields of the current object through the `this` keyword:
 
 ```lambda
-let o.x = 123, o.add = y -> + o.x y in
+let o.x = 123, o.add = y -> + this.x y in
 console.log o.add 321
 ```
 
