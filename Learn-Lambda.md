@@ -347,8 +347,8 @@ console.log(o2.add(321));  // prints 777
 ```lambda
 let add = y -> + this.x y in
 let o1.x = 123, o1.add = add in
-let o2.x = 0,   o2.add = add in
-console.log (o2.add 0)  # prints 777
+let o2.x = 456, o2.add = add in
+console.log (o2.add 321)  # prints 777
 ```
 
 But Lambda's `this` is more "sticky" than JavaScript's. In Lambda, unlike JavaScript, `this` will still refer to the original object when a closure is assigned to and invoked from a non-dotted name:
@@ -363,8 +363,8 @@ But a closure will definitely get a new `this` if you assign it to a new dotted 
 
 ```lambda
 let o1.x = 123, o1.add = y -> + this.x y in
-let o2.x = 321, o2.add = o1.add in
-console.log (o2.add 321)  # prints 642
+let o2.x = 456, o2.add = o1.add in
+console.log (o2.add 321)  # prints 777
 ```
 
 ## Exceptions
