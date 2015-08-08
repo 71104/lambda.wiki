@@ -356,7 +356,7 @@ But Lambda's `this` is more "sticky" than JavaScript's. In Lambda, unlike JavaSc
 ```lambda
 let o.x = 123, o.add = y -> + this.x y in
 let add = o.add in
-console.log (add 321)  # prints 444
+console.log (add 321)  # still prints 444
 ```
 
 But a closure will definitely get a new `this` if you assign it to a new dotted name:
@@ -364,7 +364,7 @@ But a closure will definitely get a new `this` if you assign it to a new dotted 
 ```lambda
 let o1.x = 123, o1.add = y -> + this.x y in
 let o2.x = 321, o2.add = o1.add in
-console.log (o2.add 321)  # prints 777
+console.log (o2.add 321)  # prints 642
 ```
 
 ## Exceptions
