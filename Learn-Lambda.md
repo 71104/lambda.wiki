@@ -16,6 +16,7 @@ You can also integrate the Lambda interpreter and transpiler in your own JavaScr
 - [Choices](#choices)
 - [Functions](#functions)
 - [Let and objects](#let-and-objects)
+  - [Methods and `this`](#methods-and-this)
 - [Exceptions](#exceptions)
 - [Arrays and higher order functions](#arrays-and-higher-order-functions)
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
@@ -300,6 +301,71 @@ console.dir user
 ```
 
 The above example will print something like `{ name: { first: 'John', last: 'Doe' }, age: 35, sex: 'M' }`, which is a JavaScript object containing some fields, including a nested object with other fields.
+
+### Methods and `this`
+
+To create a method inside an object just `let` a dotted name be a function:
+
+```lambda
+let object.method = message -> console.log message in
+object.method "hello!"
+```
+
+The above will print `hello!`.
+
+Just like JavaScript, Lambda lets you access other fields of the current object through the `this` keyword:
+
+```lambda
+let o.x = 123, o.add = y -> + o.x y in
+console.log o.add 321
+```
+
+The above will print `444` because it defines an object with an integer field whose value is `123` and a method to add another value to it; then the value `321` is passed to the method, therefore `123 + 321` is performed and the result is printed.
+
+Particular attention is required when working with `this` due to a subtle difference between Lambda and JavaScript.
+
+Like in JavaScript, Lambda's `this` refers to the object a method is being invoked from:
+
+```javascript
+function add(y) {
+	return this.x + y;
+}
+
+var o1 = {
+	x: 123,
+	add: add
+};
+
+var o2 = {
+	x: 456,
+	add: add
+};
+
+console.log(o2.add(321));  // stampa 777
+```
+
+```lambda
+let add = y -> + this.x y in
+let o1.x = 123, o1.add = add in
+let o2.x = 0,   o2.add = add in
+console.log (o2.add 0)  # stampa 777
+```
+
+But Lambda's `this` is more "sticky" than JavaScript's. In Lambda, unlike JavaScript, `this` will still refer to the original object when a closure is assigned to and invoked from a non-dotted name:
+
+```lambda
+let o.x = 123, o.add = y -> + this.x y in
+let add = o.add in
+console.log (add 321)  # prints 444
+```
+
+But a closure will definitely get a new `this` if you assign it to a new dotted name:
+
+```lambda
+let o1.x = 123, o1.add = y -> + this.x y in
+let o2.x = 321, o2.add = o1.add in
+console.log (o2.add 321)  # prints 777
+```
 
 ## Exceptions
 
