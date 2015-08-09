@@ -387,14 +387,14 @@ You can then refer to a thrown value inside a `catch` expression using the `erro
 
 ```lambda
 try <expression-that-might-throw>
-catch console.dir error
+catch console.log error
 ```
 
 You might also want to add a `finally` clause:
 
 ```lambda
 try <expression-that-might-throw>
-catch console.dir error
+catch console.log error
 finally console.log "This is printed anyway."
 ```
 
