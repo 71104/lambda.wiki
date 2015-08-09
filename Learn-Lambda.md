@@ -297,7 +297,7 @@ let user.name.first = "John",
 	user.name.last = "Doe",
 	user.age = 35,
 	user.sex = "M" in
-console.dir user
+console.log user
 ```
 
 The above example will print something like `{ name: { first: 'John', last: 'Doe' }, age: 35, sex: 'M' }`, which is a JavaScript object containing some fields, including a nested object with other fields.
@@ -432,7 +432,7 @@ If you look at [Functions](#functions) you will notice we only talked about _ano
 We can use the `let` statement to assign the function to a variable so that we can later call it by name, like this:
 
 ```lambda
-let sum = x, y -> + x y in
+let sum = (x, y -> + x y) in
 console.log (sum 13 45) # will print 58
 ```
 
@@ -469,10 +469,10 @@ fix factorial, n ->
 Now we can write this:
 
 ```lambda
-let factorial = fix f, n ->
+let factorial = fix (f, n ->
 	if < n 1
 	then 1
-	else * n (f (- n 1)) in
+	else * n (f (- n 1))) in
 
 console.log (factorial 5)
 ```
@@ -558,7 +558,7 @@ Our monad will be a function called `main` that allows us to apply an indefinite
 In code:
 
 ```lambda
-let main = fix f, x -> f in
+let main = fix (f, x -> f) in
 
 main
 	(console.log "hello 1")
