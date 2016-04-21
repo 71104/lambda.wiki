@@ -26,7 +26,7 @@ You can also integrate the Lambda interpreter and transpiler in your own JavaScr
 
 ## Introduction
 
-Some previous JavaScript development experience is needed to read this tutorial, which is mainly intended for people coming from that language.
+Some previous JavaScript development experience is needed to read this tutorial.
 
 The name "Lambda" comes from the [lambda calculus](http://en.wikipedia.org/wiki/Lambda_calculus), which Lambda is derived from.
 
@@ -94,7 +94,7 @@ console.log "hello, world!"
 
 ## Data
 
-The data types that can be handled by a Lambda program are very similar to JavaScript's ones, the reason being that Lambda programs must be able to interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
+The data types that can be handled by a Lambda program are very similar to JavaScript's ones, so that Lambda programs can easily interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
 
 But there are some differences. First difference: **all the data in Lambda is immutable**. For the rationale behind this and many other design choices, you can read [Discourse](Discourse).
 
@@ -137,7 +137,7 @@ See [Functions](#functions) for more information about functions.
 
 ## Operators
 
-Now that you have data you can perform operations on it.
+Now that you know your data you can perform operations on it.
 
 Lambda mostly provides the same operators as JavaScript, the main difference being that **Lambda uses [Polish notation](http://en.wikipedia.org/wiki/Polish_notation)**.
 
@@ -203,9 +203,9 @@ This is how you write a simple function in Lambda:
 x -> x
 ```
 
-That is the identity function, a function that receives one argument and returns it without doing anything. `x` is the argument, and what comes after the arrow symbol is the function body.
+That is the identity function: a function that receives one argument and returns it without doing anything. `x` is the argument, and what comes after the arrow symbol is the function body.
 
-We could write that in JavaScript like this:
+The previous translates to JavaScript as follows:
 
 ```javascript
 function (x) {
@@ -213,14 +213,14 @@ function (x) {
 }
 ```
 
-To call a one-argument function simply write the function and the value for the argument next to it:
+To invoke a one-argument function, simply write the function and the argument value next to it:
 
 ```lambda
 # this returns 5
 (x -> x) 5
 ```
 
-This is called an "application", as in "_applying_ an argument to a function".
+This is called an "application", as in "_applying_ a function to an argument".
 
 You can of course do something more useful than using the identity function. For example you can call the `log` method of the `console` global object:
 
@@ -230,7 +230,7 @@ console.log 5
 
 Or any other API provided by the environment: [Node APIs](http://nodejs.org/api/), [DOM APIs](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model), [jQuery](http://api.jquery.com/), [AngularJS](https://docs.angularjs.org/api), ... pick your favorite.
 
-If you want to implement a function that receives more than one argument you can define a function returning a function. For example, this is how you define a two-argument function that computes the sum of two numbers:
+If you want to implement a function that receives more than one argument you need to define a function returning a function. For example, this is how you define a two-argument function that computes the sum of two numbers:
 
 ```lambda
 x -> y -> + x y
@@ -243,20 +243,20 @@ Fortunately Lambda provides syntactic sugar for that. You can simply write:
 x, y -> + x y
 ```
 
-And you can subsequently invoke it like this:
+And you can then invoke it like this:
 
 ```lambda
 # adding up 4 and 5
 (x, y -> + x y) 4 5
 ```
 
-You might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying arguments to functions.
+You might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying functions to arguments.
 
 Unary operators (`not` and `~`) are one-argument functions, and binary operators (`+`, `-`, `*`, `/`, ...) are two-argument functions, meaning they technically are functions returning functions.
 
-## Let and objects
+## `let` and objects
 
-The `let` statement allows you to assign values to variables before they are used.
+The `let` statement allows you to create variables and assign values to them.
 
 Here is an example `let` statement:
 
@@ -288,7 +288,7 @@ let x = 3, y = 5 in
 console.log (+ x y)
 ```
 
-The `let` statement can also be used to define objects. If the name of the variable you declare happens to contain one or more dots (`.`), then you are defining one or more nested objects containing a field.
+The `let` statement can be used to define objects. If the name of the variable you declare happens to contain one or more dots (`.`), then you are defining one or more nested objects containing a field.
 
 Example:
 
@@ -377,7 +377,7 @@ Throwing an exception in Lambda is as easy as:
 throw "The error xyz happened."
 ```
 
-Using JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) is definitely suggested because it will give you extra information such as the stack trace to the point the exception was thrown, so you will more likely do this:
+Using JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) is recommended because it will give you extra information such as the stack trace to the point the exception was thrown:
 
 ```lambda
 throw Error "The error xyz happened."
@@ -453,17 +453,17 @@ let factorial = n ->
 console.log (factorial 5)
 ```
 
-But nope, it won't work; the `let` statement will definitely not allow you to use the defined name outside of the `in` part, so you can't use it in the initialization expression.
+But nope, it won't work; the `let` statement will not let you use the defined name outside of the `in` part, so you can't use it in the initialization expression.
 
 The predefined `fix` function solves the problem allowing one to build recursive functions. All we need to do is to define a function that receives its... "recursive version" as its first argument. `fix` will do the rest and pass the recursive function to our first argument.
 
 Example:
 
 ```lambda
-fix factorial, n ->
+fix (f, n ->
 	if < n 1
 	then 1
-	else * n (factorial (- n 1))
+	else * n (f (- n 1)))
 ```
 
 Now we can write this:
@@ -483,7 +483,7 @@ which will definitely work.
 
 ![](Recursive_shades.gif)
 
-Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? As far as I know, [Paul Graham](http://www.paulgraham.com/), its founder, is passionate about functional programming.
+Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? As far as I know, [Paul Graham](http://www.paulgraham.com/), its founder, is a functional programming enthusiast.
 
 ## Types
 
@@ -507,7 +507,7 @@ There are a few rules we cannot represent in the finite space of the diagram:
    - `B'` is a super-type of `B` (**contravariance of the argument type**),
    - `C'` is a sub-type of `C` (**covariance of the thrown type**).
 
-Roughly said, the whole point of having a sub-typing relationship among types is that **every function expects a type**, and **you can only pass either that type or a sub-type**.
+Roughly said, the whole point of having a sub-typing relationship on types is that **every function expects a type**, and **you can only pass either that type or a sub-type**.
 
 So far you only learned to define functions without defining any type for their arguments, like this:
 
@@ -523,9 +523,9 @@ Polymorphic functions are easier to write, but argument types can indeed be spec
 x: float, y: float -> + x y
 ```
 
-In this way you put a restriction, the two arguments of our functions must be floating point numbers (or a sub-type: integer or `unknown`).
+In this way you put a restriction, the two arguments must be floating point numbers (or a sub-type: integer or `unknown`).
 
-The polymorphic version was more flexible because it also allowed strings and complex numbers, for example.
+The polymorphic version is more flexible because it also allows strings and complex numbers, for example.
 
 ### unknown
 
@@ -533,11 +533,11 @@ You might notice `unknown` is the sub-type of everything, and wonder why.
 
 Being a sub-type of everything means you can do _everything_ on `unknown` data (use any operators on it, pass it to any function, etc.), **effectively disabling the type system**.
 
-The need for an `unknown` type that allows the developer to do anything is explained by the need for interaction with external APIs provided by the environment.
+The need for an `unknown` type that allows the developer to do everything is explained by the need for interaction with external APIs provided by the environment.
 
 The JavaScript world is growing at an extremely fast pace today and there are new APIs everyday. Unfortunately, JavaScript is not strictly typed and creating those APIs doesn't require the authors to give them _types_.
 
-Trying to provide those types ourselves, doing it for every possible reusable piece of JavaScript code in the world, and keeping the types up to date with them would be foolish, and I'm not that fan of Steve Jobs. So the best solution is to allow Lambda developers to do anything with their favorite JavaScript API.
+Trying to provide those types ourselves, doing it for every possible reusable piece of JavaScript code in the world, and keeping the types up to date with them would be foolish, and I'm not that fan of [Steve Jobs](http://quotabl.es/quotes/97641). So the best solution is to allow Lambda developers to do anything with their favorite JavaScript API.
 
 ## Doing many things
 
@@ -551,9 +551,9 @@ console.log('hello 2');
 console.log('hello 3');
 ```
 
-This can be achieved in several ways in Lambda, the suggested one is definitely using a basic [monad](https://en.wikipedia.org/wiki/Monad_(functional_programming)).
+While this can be achieved in several ways in Lambda, the recommended one is using a basic [monad](https://en.wikipedia.org/wiki/Monad_(functional_programming)).
 
-Our monad will be a function called `main` that allows us to apply an indefinite number of arguments. Each argument can be the result of an expression that we can compute in place, so that we can compute any number of expressions (instead of just one) in our program.
+Our monad will be a function called `main` that lets us apply an indefinite number of arguments. Each argument can be the result of an expression that we compute in place, so that we can write programs that compute any number of expressions instead of just one.
 
 In code:
 
