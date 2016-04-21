@@ -566,7 +566,9 @@ main
 	(console.log "hello 3")
 ```
 
-Yet, if run in the interpreter, the output of this program will be slightly different from what is expected:
+Left associativity guarantees the expressions are evaluated in order.
+
+When run in the interpreter, the program will output:
 
 ```
 hello 1
