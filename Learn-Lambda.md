@@ -150,27 +150,28 @@ For example, this is how you write `3 + 2 * 5` in Lambda:
 
 Here is the full table of Lambda operators:
 
-| Operator | Description              | JavaScript equivalent |
-| -------- | ------------------------ | --------------------- |
-| `+`      | Binary plus              | `+`                   |
-| `-`      | Binary minus             | `-`                   |
-| `*`      | Multiplication           | `*`                   |
-| `/`      | Division                 | `/`                   |
-| `**`     | Power                    | `Math.pow`            |
-| `%`      | Modulus                  | `%`                   |
-| `<<`     | Left shift               | `<<`                  |
-| `>>`     | Right shift              | `>>`                  |
-| `>>>`    | Unsigned right shift     | `>>>`                 |
-| `=`      | Comparison               | `===`                 |
-| `!=`     | Negated comparison       | `!==`                 |
-| `<`      | Less than                | `<`                   |
-| `<=`     | Less than or equal to    | `<=`                  |
-| `>`      | Greater than             | `>`                   |
-| `>=`     | Greater than or equal to | `>=`                  |
-| `and`    | AND                      | `&`, `&&`             |
-| `or`     | OR                       | `|`, `||`             |
-| `xor`    | XOR                      | `^`                   |
-| `not`    | NOT                      | `~`, `!`              |
+| Operator | Description                   | JavaScript equivalent |
+| -------- | ----------------------------- | --------------------- |
+| `+`      | Binary plus                   | `+`                   |
+| `-`      | Binary minus                  | `-`                   |
+| `*`      | Multiplication                | `*`                   |
+| `/`      | Division                      | `/`                   |
+| `**`     | Power                         | `Math.pow`            |
+| `%`      | Modulus                       | `%`                   |
+| `<<`     | Left shift                    | `<<`                  |
+| `>>`     | Right shift                   | `>>`                  |
+| `>>>`    | Unsigned right shift          | `>>>`                 |
+| `=`      | Comparison                    | `===`                 |
+| `!=`     | Negated comparison            | `!==`                 |
+| `<`      | Less than                     | `<`                   |
+| `<=`     | Less than or equal to         | `<=`                  |
+| `>`      | Greater than                  | `>`                   |
+| `>=`     | Greater than or equal to      | `>=`                  |
+| `and`    | AND                           | `&`, `&&`             |
+| `or`     | OR                            | `|`, `||`             |
+| `xor`    | XOR                           | `^`                   |
+| `not`    | NOT                           | `~`, `!`              |
+| `typeof` | String representation of type | `typeof`         |
 
 ## Choices
 
