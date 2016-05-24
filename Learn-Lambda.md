@@ -107,7 +107,7 @@ Here's the full table of data types you will be dealing with while developing in
 | booleans               | `bool`      | `true` and `false`                                              |
 | complex numbers        | `complex`   | [Complex numbers](http://en.wikipedia.org/wiki/Complex_number)  |
 | real numbers           | `real`      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)       |
-| Integers               | `integer`   | Signed integer numbers                                          |
+| Integers               | `integer`   | [Integer numbers](https://en.wikipedia.org/wiki/Integer)        |
 | Naturals               | `natural`   | [Natural numbers](https://en.wikipedia.org/wiki/Natural_number) |
 | Strings                | `string`    | Sequences of Unicode (UTF-16) characters                        |
 | Regular expressions    | `regex`     | [Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) implemented by JavaScript |
