@@ -18,7 +18,7 @@ You can also integrate the Lambda interpreter and transpiler in your own JavaScr
 - [Let and objects](#let-and-objects)
   - [Methods and `this`](#methods-and-this)
 - [Exceptions](#exceptions)
-- [Arrays and higher order functions](#arrays-and-higher-order-functions)
+- [Lists and higher order functions](#lists-and-higher-order-functions)
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
 - [Types](#types)
   - [`unknown`](#unknown)
@@ -112,7 +112,7 @@ Here's the full table of data types you will be dealing with while developing in
 | Strings                | `string`    | Sequences of Unicode (UTF-16) characters                        |
 | Regular expressions    | `regex`     | [Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) implemented by JavaScript |
 | Objects                |             | Aggregations of other types                                     |
-| Arrays                 | `T*`        | Sequences of many elements of the same type                     |
+| Lists                  | `T*`        | Sequences of many elements of the same type                     |
 | Closures               | `T => T`    | Function references                                             |
 
 A closure is a function reference. The reason closures are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming), and as such it has first-class functions. This means you can pass functions as parameters to other functions or return a function as the result of another function.
@@ -405,21 +405,21 @@ finally console.log "This is always printed."
 
 Remember that, just like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
 
-## Arrays and higher order functions
+## Lists and higher order functions
 
-Array literals in Lambda are defined including a list of expressions in curly braces:
+List literals in Lambda are defined including a list of expressions in curly braces:
 
 ```lambda
 { 1, 2, 3 }
 ```
 
-A major difference from JavaScript is that **Lambda doesn't allow heterogeneous arrays**. This expression will produce a type error:
+A major difference from JavaScript arrays is that **Lambda doesn't allow heterogeneous lists**. This expression will produce a type error:
 
 ```lambda
 { false, 0, "bogus", /regex/ }
 ```
 
-Lambda arrays have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `slice`, `concat`, `join`, `indexOf`, `lastIndexOf`, `sort`, `forEach`, `filter`, `map`, `reverse`, `reduce`, `reduceRight`, `every`, and `some`.
+Lambda lists have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `slice`, `concat`, `join`, `indexOf`, `lastIndexOf`, `sort`, `each`, `filter`, `map`, `reverse`, `reduce`, `reduceRight`, `every`, and `some`.
 
 TBD
 
