@@ -1,7 +1,3 @@
-# WARNING - OBSOLETE
-
-This document will be updated shortly.
-
 # Tutorial
 
 Lambda is a simple, functional, statically typed programming language that compiles to JavaScript.
@@ -104,19 +100,20 @@ But there are some differences. First difference: **all the data in Lambda is im
 
 Here's the full table of data types you will be dealing with while developing in Lambda (_T_ indicates a generic type):
 
-| Type                   | Name        | Description                                                    |
-| ---------------------- | ----------- | -------------------------------------------------------------- |
-| undefined              | `undefined` | The value `undefined`                                          |
-| null                   | `null`      | The value `null`                                               |
-| booleans               | `bool`      | `true` and `false`                                             |
-| complex numbers        | `complex`   | [Complex numbers](http://en.wikipedia.org/wiki/Complex_number) |
-| floating point numbers | `float`     | Floating point numbers                                         |
-| Integers               | `int`       | Signed integer numbers                                         |
-| Strings                | `string`    | Sequences of Unicode characters                                |
+| Type                   | Name        | Description                                                     |
+| ---------------------- | ----------- | --------------------------------------------------------------- |
+| undefined              | `undefined` | The value `undefined`                                           |
+| null                   | `null`      | The value `null`                                                |
+| booleans               | `bool`      | `true` and `false`                                              |
+| complex numbers        | `complex`   | [Complex numbers](http://en.wikipedia.org/wiki/Complex_number)  |
+| real numbers           | `real`      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)       |
+| Integers               | `integer`   | Signed integer numbers                                          |
+| Naturals               | `natural`   | [Natural numbers](https://en.wikipedia.org/wiki/Natural_number) |
+| Strings                | `string`    | Sequences of Unicode (UTF-16) characters                        |
 | Regular expressions    | `regex`     | [Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) implemented by JavaScript |
-| Objects                |             | Aggregations of other types                                    |
-| Arrays                 | `T*`        | Sequences of many elements of the same type                    |
-| Closures               | `T => T`    | Function references                                            |
+| Objects                |             | Aggregations of other types                                     |
+| Arrays                 | `T*`        | Sequences of many elements of the same type                     |
+| Closures               | `T => T`    | Function references                                             |
 
 A closure is a function reference. The reason closures are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming), and as such it has first-class functions. This means you can pass functions as parameters to other functions or return a function as the result of another function.
 
@@ -133,7 +130,7 @@ You are passing a function (reference) as the second argument to the `on` functi
 You would write that in Lambda in this way:
 
 ```lambda
-($ "button#my-button").on "click" event ->
+($ "button#my-button").on "click" fn event ->
 	window.alert "Clicked!"
 ```
 
@@ -170,14 +167,10 @@ Here is the full table of Lambda operators:
 | `<=`     | Less than or equal to    | `<=`                  |
 | `>`      | Greater than             | `>`                   |
 | `>=`     | Greater than or equal to | `>=`                  |
-| `&`      | Bitwise AND              | `&`                   |
-| `|`      | Bitwise OR               | `|`                   |
-| `^`      | Bitwise XOR              | `^`                   |
-| `~`      | Bitwise NOT              | `~`                   |
-| `and`    | Logical AND              | `&&`                  |
-| `or`     | Logical OR               | `||`                  |
-| `xor`    | Logical XOR              | _none_                |
-| `not`    | Logical NOT              | `!`                   |
+| `and`    | AND                      | `&`, `&&`             |
+| `or`     | OR                       | `|`, `||`             |
+| `xor`    | XOR                      | `^`                   |
+| `not`    | NOT                      | `~`, `!`              |
 
 ## Choices
 
@@ -204,7 +197,7 @@ else window.alert "No way, man."                           # ... otherwise alert
 This is how you write a simple function in Lambda:
 
 ```lambda
-x -> x
+fn x -> x
 ```
 
 That is the identity function: a function that receives one argument and returns it without doing anything. `x` is the argument, and what comes after the arrow symbol is the function body.
@@ -221,7 +214,7 @@ To invoke a one-argument function, simply write the function and the argument va
 
 ```lambda
 # this returns 5
-(x -> x) 5
+(fn x -> x) 5
 ```
 
 This is called an "application", as in "_applying_ a function to an argument".
@@ -237,21 +230,21 @@ Or any other API provided by the environment: [Node APIs](http://nodejs.org/api/
 If you want to implement a function that receives more than one argument you need to define a function returning a function. For example, this is how you define a two-argument function that computes the sum of two numbers:
 
 ```lambda
-x -> y -> + x y
+fn x -> y -> + x y
 ```
 
 Fortunately Lambda provides syntactic sugar for that. You can simply write:
 
 ```lambda
 # completely equivalent to the previous
-x, y -> + x y
+fn x, y -> + x y
 ```
 
 And you can then invoke it like this:
 
 ```lambda
 # adding up 4 and 5
-(x, y -> + x y) 4 5
+(fn x, y -> + x y) 4 5
 ```
 
 You might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying functions to arguments.
@@ -320,7 +313,7 @@ The above will print `hello!`.
 Just like JavaScript, Lambda lets you access other fields of the current object through the `this` keyword:
 
 ```lambda
-let o.x = 123, o.add = y -> + this.x y in
+let o.x = 123, o.add = fn y -> + this.x y in
 console.log o.add 321
 ```
 
@@ -349,7 +342,7 @@ console.log(o2.add(321));  // prints 777
 ```
 
 ```lambda
-let add = y -> + this.x y in
+let add = fn y -> + this.x y in
 let o1.x = 123, o1.add = add in
 let o2.x = 456, o2.add = add in
 console.log (o2.add 321)  # prints 777
@@ -358,7 +351,7 @@ console.log (o2.add 321)  # prints 777
 But Lambda's `this` is more "sticky" than JavaScript's. In Lambda, unlike JavaScript, `this` will still refer to the original object when a closure is assigned to and invoked from a non-dotted name:
 
 ```lambda
-let o.x = 123, o.add = y -> + this.x y in
+let o.x = 123, o.add = fn y -> + this.x y in
 let add = o.add in
 console.log (add 321)  # still prints 444
 ```
@@ -366,7 +359,7 @@ console.log (add 321)  # still prints 444
 But a closure will definitely get a new `this` if you assign it to a new dotted name:
 
 ```lambda
-let o1.x = 123, o1.add = y -> + this.x y in
+let o1.x = 123, o1.add = fn y -> + this.x y in
 let o2.x = 456, o2.add = o1.add in
 console.log (o2.add 321)  # prints 777
 ```
@@ -436,7 +429,7 @@ If you look at [Functions](#functions) you will notice we only talked about _ano
 We can use the `let` statement to assign the function to a variable so that we can later call it by name, like this:
 
 ```lambda
-let sum = (x, y -> + x y) in
+let sum = fn x, y -> + x y in
 console.log (sum 13 45) # will print 58
 ```
 
@@ -449,7 +442,7 @@ As a basic example we might want to implement a recursive version of the [factor
 If we wanted to compute and print the factorial of 5 (which is 120) we might think of this:
 
 ```lambda
-let factorial = n ->
+let factorial = fn n ->
 	if < n 1
 	then 1
 	else * n (factorial (- n 1)) in
@@ -464,19 +457,19 @@ The predefined `fix` function solves the problem allowing one to build recursive
 Example:
 
 ```lambda
-fix (f, n ->
+fix fn f, n ->
 	if < n 1
 	then 1
-	else * n (f (- n 1)))
+	else * n (f (- n 1))
 ```
 
 Now we can write this:
 
 ```lambda
-let factorial = fix (f, n ->
+let factorial = fix fn f, n ->
 	if < n 1
 	then 1
-	else * n (f (- n 1))) in
+	else * n (f (- n 1)) in
 
 console.log (factorial 5)
 ```
@@ -516,7 +509,7 @@ Roughly said, the whole point of having a sub-typing relationship on types is th
 So far you only learned to define functions without defining any type for their arguments, like this:
 
 ```lambda
-x, y -> + x y
+fn x, y -> + x y
 ```
 
 These are called **polymorphic functions**, functions that accept any type and whose type is in turn computed when the function is applied, so that the polymorphic types can be replaced by the types of the applied arguments.
@@ -524,7 +517,7 @@ These are called **polymorphic functions**, functions that accept any type and w
 Polymorphic functions are easier to write, but argument types can indeed be specified explicitly. Example:
 
 ```lambda
-x: float, y: float -> + x y
+fn x: real, y: real -> + x y
 ```
 
 In this way you put a restriction, the two arguments must be floating point numbers (or a sub-type: integer or `unknown`).
@@ -562,7 +555,7 @@ Our monad will be a function called `main` that lets us apply an indefinite numb
 In code:
 
 ```lambda
-let main = fix (f, x -> f) in
+let main = fix fn f, x -> f in
 
 main
 	(console.log "hello 1")
