@@ -305,7 +305,7 @@ The above example will print something like `{ name: { first: 'John', last: 'Doe
 To create a method inside an object just `let` a dotted name be a function:
 
 ```lambda
-let object.method = message -> console.log message in
+let object.method = fn message -> console.log message in
 object.method "hello!"
 ```
 
