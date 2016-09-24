@@ -322,9 +322,30 @@ let object.method = fn this, message -> console.log {message} in
 object.method 'hello!'
 ```
 
-The first argument of the function is automatically bound to the object instance, so it's common convention to call it `this` (but this is not mandatory).
+The first argument of the function is automatically bound to the object instance, so it's a good convention to call it `this` (but this is not mandatory).
 
 The example above prints `hello!`.
+
+## Classes?
+
+Much like in JavaScript, a function can be intended as a constructor in Lambda. In that case it's a good convention to have the first argument called `this`, while the constructor function is intended to extend `this` with the object's properties and return `this`.
+
+The `new` function can then be used to bind `this` to a new object and invoke the constructor.
+
+For example:
+
+```lambda
+let Class = fn this, arg1, arg2 ->
+  let this.field1 = arg1,
+      this.field2 = arg2,
+      this.add = fn this -> this.field1 + this.field2
+  in this
+in
+
+let object = new Class 3 4 in
+
+console.log {object.field1 + '+' + object.field2 + '=' + object.add}  # prints 3+4=7
+```
 
 ## Exceptions
 
@@ -339,7 +360,7 @@ throw 'The error xyz happened.'
 Using JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) is recommended because it will give you extra information such as the stack trace to the point the exception was thrown:
 
 ```lambda
-throw Error 'The error xyz happened.'
+throw new Error {'The error xyz happened.'}
 ```
 
 You can then refer to a thrown value inside a `catch` expression using the `error` keyword, like this:
