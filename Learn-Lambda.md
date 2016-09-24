@@ -1,4 +1,4 @@
-# Warning - This is outdated.
+# Warning - This is somewhat outdated.
 
 Update work is in progress...
 
