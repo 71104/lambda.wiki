@@ -59,17 +59,13 @@ Type a simple expression to test everything is working correctly:
 > 
 ```
 
-The first line in the output is the `hello, world!` message printed by the `console.log` call; the second line reports the return value of the typed expression (the `console.log` method returns `undefined`).
-
-You can also redirect the standard streams of the `lambda` program, like this:
+The `lambda` executable reads from the standard input and writes to the standard output. You can run program source files like this:
 
 ```bash
 $ lambda < foo.lambda
 ```
 
-This allows you to write Lambda source files of more than one line.
-
-To _compile_ a Lambda file into a JavaScript file, specify the `-c` option:
+To _compile_ a Lambda file into a JavaScript file, specify the `-c` command line flag and redirect the standard output:
 
 ```bash
 $ lambda -c < foo.lambda > foo.js
