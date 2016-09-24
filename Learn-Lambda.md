@@ -354,7 +354,7 @@ You might also want to add a `finally` clause:
 ```lambda
 try <expression-that-might-throw>
 catch console.log {error}
-finally console.log 'This is printed anyway.'
+finally console.log {'This is printed anyway.'}
 ```
 
 Or omit the `catch` part:
@@ -377,10 +377,10 @@ List literals in Lambda are defined including a list of expressions in curly bra
 A major difference from JavaScript arrays is that **Lambda doesn't allow heterogeneous lists**. This expression will produce a type error:
 
 ```lambda
-{ false, 0, "bogus", /regex/ }
+{ false, 0, 'bogus', 3.14 }
 ```
 
-Lambda lists have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `slice`, `concat`, `join`, `indexOf`, `lastIndexOf`, `sort`, `each`, `filter`, `map`, `reverse`, `reduce`, `reduceRight`, `every`, and `some`.
+Lambda lists have methods similar to the modern JavaScript [Array prototype](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/prototype): `slice`, `concat`, `join`, `sort`, `each`, `filter`, `map`, `reverse`, `reduce`, `every`, and `some`.
 
 TBD
 
@@ -391,11 +391,11 @@ If you look at [Functions](#functions) you will notice we only talked about _ano
 We can use the `let` statement to assign the function to a variable so that we can later call it by name, like this:
 
 ```lambda
-let sum = fn x, y -> + x y in
-console.log (sum 13 45) # will print 58
+let sum = fn x, y -> x + y in
+console.log {sum 13 45} # prints 58
 ```
 
-That's great, but what if we need to implement a *recursive* function, that is a function that calls itself inside its body?
+That's great, but what if we need to implement a *recursive* function, i.e. a function that calls itself inside its body?
 
 We need to use its name inside its body.
 
