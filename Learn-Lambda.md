@@ -1,3 +1,7 @@
+# **WARNING** - This is highly outdated.
+
+Update work is in progress...
+
 # Tutorial
 
 Lambda is a simple, functional, statically typed programming language that compiles to JavaScript.
