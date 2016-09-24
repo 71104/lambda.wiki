@@ -1,4 +1,4 @@
-# **WARNING** - This is highly outdated.
+# Warning - This is outdated.
 
 Update work is in progress...
 
@@ -54,9 +54,8 @@ $ lambda
 Type a simple expression to test everything is working correctly:
 
 ```bash
-> console.log {'hello, world!'}
-hello, world!
-undefined
+> 1 + 2 + 3
+6
 > 
 ```
 
