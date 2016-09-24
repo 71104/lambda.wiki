@@ -118,7 +118,7 @@ The second argument to the `on` method is a closure, or function reference.
 The equivalent Lambda code would be:
 
 ```lambda
-($ {'button#my-button'}).on 'click' {fn event ->
+($ {'button#my-button'}).on {'click' fn event ->
 	window.alert {'Clicked!'}}
 ```
 
