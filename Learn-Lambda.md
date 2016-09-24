@@ -6,7 +6,7 @@ Update work is in progress...
 
 Lambda is a simple, functional, statically typed programming language that compiles to JavaScript.
 
-You can use it to develop for both [Node](http://nodejs.org/) and the browser, or any other JavaScript environment.
+You can use it to develop for [Node](http://nodejs.org/), the browser, or any other JavaScript environment.
 
 You can also integrate the Lambda interpreter and transpiler in your own JavaScript application: Lambda is written in pure JavaScript and does not have any dependencies.
 
@@ -30,7 +30,7 @@ You can also integrate the Lambda interpreter and transpiler in your own JavaScr
 
 ## Introduction
 
-Some previous JavaScript development experience is needed to read this tutorial.
+Previous development experience is needed to read this tutorial. Knowledge of functional languages is beneficial. Knowledge of JavaScript is too.
 
 The name "Lambda" comes from the [lambda calculus](http://en.wikipedia.org/wiki/Lambda_calculus), which Lambda is derived from.
 
@@ -44,8 +44,6 @@ Use the following command to install Lambda:
 $ sudo npm i -g lambda
 ```
 
-Of course you need not specify `sudo` if you are on a Windows command prompt.
-
 After a successful installation you can start the Lambda interpreter using the `lambda` command:
 
 ```bash
@@ -56,13 +54,13 @@ $ lambda
 Type a simple expression to test everything is working correctly:
 
 ```bash
-> console.log "hello, world!"
+> console.log {'hello, world!'}
 hello, world!
 undefined
 > 
 ```
 
-The first line is the `hello, world!` message printed by the `console.log` call; the second line reports the return value of the typed expression (the `console.log` method returns `undefined`).
+The first line in the output is the `hello, world!` message printed by the `console.log` call; the second line reports the return value of the typed expression (the `console.log` method returns `undefined`).
 
 You can also redirect the standard streams of the `lambda` program, like this:
 
@@ -84,44 +82,35 @@ If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might 
 
 ## Comments
 
-We will be sometimes using comments in the code snippets of this tutorial.
+Lambda has single-line comments only, and they start with the hash symbol (`#`) like in Python.
 
-Lambda doesn't have multi-line comments, only single-line ones, and they are started by the hash symbol (`#`), like in [Python](https://www.python.org/).
-
-This is a commented hello-world program:
+Example:
 
 ```lambda
 # this is a comment
-console.log "hello, world!"
-# this is another one
+console.log {'hello, world!'} # this is another one
+# yet another comment
 ```
 
 ## Data
 
-The data types that can be handled by a Lambda program are very similar to JavaScript's ones, so that Lambda programs can easily interact with JavaScript APIs provided by the environment (browser, [Node](http://nodejs.org/), etc.).
-
-But there are some differences. First difference: **all the data in Lambda is immutable**. For the rationale behind this and many other design choices, you can read [Discourse](Discourse).
-
-Here's the full table of data types you will be dealing with while developing in Lambda (_T_ indicates a generic type):
+Lambda uses the following data types (_T_ indicates a generic type):
 
 | Type                   | Name        | Description                                                     |
 | ---------------------- | ----------- | --------------------------------------------------------------- |
 | undefined              | `undefined` | The value `undefined`                                           |
-| null                   | `null`      | The value `null`                                                |
-| booleans               | `bool`      | `true` and `false`                                              |
+| booleans               | `boolean`   | `true` and `false`                                              |
 | complex numbers        | `complex`   | [Complex numbers](http://en.wikipedia.org/wiki/Complex_number)  |
 | real numbers           | `real`      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)       |
 | Integers               | `integer`   | [Integer numbers](https://en.wikipedia.org/wiki/Integer)        |
 | Naturals               | `natural`   | [Natural numbers](https://en.wikipedia.org/wiki/Natural_number) |
 | Strings                | `string`    | Sequences of Unicode (UTF-16) characters                        |
-| Regular expressions    | `regex`     | [Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) implemented by JavaScript |
-| Objects                |             | Aggregations of other types                                     |
 | Lists                  | `T*`        | Sequences of many elements of the same type                     |
 | Closures               | `T => T`    | Function references                                             |
 
-A closure is a function reference. The reason closures are listed as a data type is that Lambda, much like JavaScript, is a [functional language](http://en.wikipedia.org/wiki/Functional_programming), and as such it has first-class functions. This means you can pass functions as parameters to other functions or return a function as the result of another function.
+A closure is a function reference. For those who don't know, this means you can pass functions as parameters to other functions and return a function as the result of another function.
 
-This is what you do in JavaScript, for instance, when you register a [jQuery](http://jquery.com/) event handler:
+For example, this is what you do in JavaScript when you register a [jQuery](http://jquery.com/) event handler:
 
 ```javascript
 $("button#my-button").on("click", function (event) {
@@ -129,13 +118,13 @@ $("button#my-button").on("click", function (event) {
 });
 ```
 
-You are passing a function (reference) as the second argument to the `on` function of a jQuery object.
+The second argument to the `on` method is a closure, or function reference.
 
-You would write that in Lambda in this way:
+The equivalent Lambda code would be:
 
 ```lambda
-($ "button#my-button").on "click" fn event ->
-	window.alert "Clicked!"
+($ {'button#my-button'}).on 'click' {fn event ->
+	window.alert {'Clicked!'}}
 ```
 
 See [Functions](#functions) for more information about functions.
@@ -144,15 +133,13 @@ See [Functions](#functions) for more information about functions.
 
 Now that you know your data you can perform operations on it.
 
-Lambda mostly provides the same operators as JavaScript, the main difference being that **Lambda uses [Polish notation](http://en.wikipedia.org/wiki/Polish_notation)**.
-
-For example, this is how you write `3 + 2 * 5` in Lambda:
+Lambda's operators are mostly the same as JavaScript.
 
 ```lambda
-+ 3 (* 2 5)
+3 + 2 * 5  # yields 13
 ```
 
-Here is the full table of Lambda operators:
+Full table of Lambda operators:
 
 | Operator | Description                   | JavaScript equivalent |
 | -------- | ----------------------------- | --------------------- |
@@ -162,20 +149,30 @@ Here is the full table of Lambda operators:
 | `/`      | Division                      | `/`                   |
 | `**`     | Power                         | `Math.pow`            |
 | `%`      | Modulus                       | `%`                   |
-| `<<`     | Left shift                    | `<<`                  |
-| `>>`     | Right shift                   | `>>`                  |
-| `>>>`    | Unsigned right shift          | `>>>`                 |
 | `=`      | Comparison                    | `===`                 |
 | `!=`     | Negated comparison            | `!==`                 |
 | `<`      | Less than                     | `<`                   |
 | `<=`     | Less than or equal to         | `<=`                  |
 | `>`      | Greater than                  | `>`                   |
 | `>=`     | Greater than or equal to      | `>=`                  |
-| `and`    | AND                           | `&`, `&&`             |
-| `or`     | OR                            | `|`, `||`             |
-| `xor`    | XOR                           | `^`                   |
-| `not`    | NOT                           | `~`, `!`              |
-| `typeof` | String representation of type | `typeof`         |
+| `&`      | Bitwise AND                   | `&`                   |
+| `|`      | Bitwise OR                    | `|`                   |
+| `^`      | Bitwise XOR                   | `^`                   |
+| `~`      | Bitwise NOT                   | `~`                   |
+| `and`    | Boolean AND                   | `&&`                  |
+| `or`     | Boolean OR                    | `||`                  |
+| `xor`    | Boolean XOR                   | -                     |
+| `not`    | Boolean NOT                   | `!`                   |
+| `typeof` | String representation of type | `typeof`              |
+
+Comparisons can be chained:
+
+```lambda
+1 < 2 < 3          # true
+2.72 <= 3.14 < 10  # true
+3 != 4 = 4         # true
+7 = 7 <= 20 < 100  # true
+```
 
 ## Choices
 
@@ -192,9 +189,9 @@ else <result2>
 Example:
 
 ```lambda
-if = "secret" (window.prompt "Enter your password here:")  # if the entered password is "secret"...
-then window.alert "Yup, that's it."                        # ... then alert this
-else window.alert "No way, man."                           # ... otherwise alert that
+if 'secret' = (window.prompt {'Enter your password here:'})  # if the entered password is "secret"...
+then window.alert {'Yup, that\'s it.'}                       # ... then alert this
+else window.alert {'No way, man.'}                           # ... otherwise alert that
 ```
 
 ## Functions
@@ -224,37 +221,54 @@ To invoke a one-argument function, simply write the function and the argument va
 
 This is called an "application", as in "_applying_ a function to an argument".
 
-You can of course do something more useful than using the identity function. For example you can call the `log` method of the `console` global object:
+To implement a function that receives more than one argument you need to define a function returning a function. For example, this is how you define a two-argument function that computes the sum of two numbers:
 
 ```lambda
-console.log 5
+fn x -> fn y -> x + y
 ```
 
-Or any other API provided by the environment: [Node APIs](http://nodejs.org/api/), [DOM APIs](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model), [jQuery](http://api.jquery.com/), [AngularJS](https://docs.angularjs.org/api), ... pick your favorite.
-
-If you want to implement a function that receives more than one argument you need to define a function returning a function. For example, this is how you define a two-argument function that computes the sum of two numbers:
+Fortunately Lambda provides syntactic sugar for that. The previous can be written as:
 
 ```lambda
-fn x -> y -> + x y
+fn x, y -> x + y
 ```
 
-Fortunately Lambda provides syntactic sugar for that. You can simply write:
+And you can invoke it as usual:
 
 ```lambda
-# completely equivalent to the previous
-fn x, y -> + x y
+# adding up 4 and 5 yields 9
+(fn x, y -> x + y) 4 5
 ```
 
-And you can then invoke it like this:
+The syntax to invoke _native_ functions provided by the JavaScript environment is slightly different. Those functions don't have a fixed arity and they may receive any number of arguments, including 0. For this reason Lambda is unable to unmarshal them to Lambda functions directly, and arguments must be specified in a [list](#lists-and-higher-order-functions).
+
+For example:
 
 ```lambda
-# adding up 4 and 5
-(fn x, y -> + x y) 4 5
+console.log {}
 ```
 
-You might now understand that [operators](#operators) are nothing but functions with special names like `+`, `-` and `*`, and the reason for the Polish notation is that the syntax to apply operands to operators is the same as applying functions to arguments.
+```lambda
+console.log {'hello, world'}
+```
 
-Unary operators (`not` and `~`) are one-argument functions, and binary operators (`+`, `-`, `*`, `/`, ...) are two-argument functions, meaning they technically are functions returning functions.
+```lambda
+console.log {'hello', 'world'}
+```
+
+The above examples are equivalent to the following JavaScript, respectively:
+
+```javascript
+console.log();
+```
+
+```javascript
+console.log('hello, world');
+```
+
+```javascript
+console.log('hello', 'world');
+```
 
 ## `let` and objects
 
@@ -263,13 +277,13 @@ The `let` statement allows you to create variables and assign values to them.
 Here is an example `let` statement:
 
 ```lambda
-let s = "hello, world!" in console.log s
+let s = 'hello, world!' in console.log {s}
 ```
 
 In JavaScript, this is equivalent to:
 
 ```javascript
-var s = "hello, world!";
+var s = 'hello, world!';
 console.log(s);
 ```
 
@@ -280,26 +294,26 @@ You can also group definitions. For example, the following:
 ```lambda
 let x = 3 in
 let y = 5 in
-console.log (+ x y) # prints 8
+console.log {x + y} # prints 8
 ```
 
 can be written as:
 
 ```lambda
 let x = 3, y = 5 in
-console.log (+ x y)
+console.log {x + y}
 ```
 
-The `let` statement can be used to define objects. If the name of the variable you declare happens to contain one or more dots (`.`), then you are defining one or more nested objects containing a field.
+The `let` statement can be used to define objects. If the name of the variable you declare happens to contain one or more dots (`.`) then you are defining one or more nested objects containing a field.
 
 Example:
 
 ```lambda
-let user.name.first = "John",
-	user.name.last = "Doe",
-	user.age = 35,
-	user.sex = "M" in
-console.log user
+let user.name.first = 'John',
+    user.name.last = 'Doe',
+    user.age = 35,
+    user.sex = 'M' in
+console.log {user}
 ```
 
 The above example will print something like `{ name: { first: 'John', last: 'Doe' }, age: 35, sex: 'M' }`, which is a JavaScript object containing some fields, including a nested object with other fields.
@@ -309,65 +323,13 @@ The above example will print something like `{ name: { first: 'John', last: 'Doe
 To create a method inside an object just `let` a dotted name be a function:
 
 ```lambda
-let object.method = fn message -> console.log message in
-object.method "hello!"
+let object.method = fn this, message -> console.log {message} in
+object.method 'hello!'
 ```
 
-The above will print `hello!`.
+The first argument of the function is automatically bound to the object instance, so it's common convention to call it `this` (but this is not mandatory).
 
-Just like JavaScript, Lambda lets you access other fields of the current object through the `this` keyword:
-
-```lambda
-let o.x = 123, o.add = fn y -> + this.x y in
-console.log o.add 321
-```
-
-The above will print `444` because it defines an object with an integer field whose value is `123` and a method to add another value to it; then the value `321` is passed to the method, therefore `123 + 321` is performed and the result is printed.
-
-Particular attention is required when working with `this` due to a subtle difference between Lambda and JavaScript.
-
-Like in JavaScript, Lambda's `this` refers to the object a method is being invoked from:
-
-```javascript
-function add(y) {
-	return this.x + y;
-}
-
-var o1 = {
-	x: 123,
-	add: add
-};
-
-var o2 = {
-	x: 456,
-	add: add
-};
-
-console.log(o2.add(321));  // prints 777
-```
-
-```lambda
-let add = fn y -> + this.x y in
-let o1.x = 123, o1.add = add in
-let o2.x = 456, o2.add = add in
-console.log (o2.add 321)  # prints 777
-```
-
-But Lambda's `this` is more "sticky" than JavaScript's. In Lambda, unlike JavaScript, `this` will still refer to the original object when a closure is assigned to and invoked from a non-dotted name:
-
-```lambda
-let o.x = 123, o.add = fn y -> + this.x y in
-let add = o.add in
-console.log (add 321)  # still prints 444
-```
-
-But a closure will definitely get a new `this` if you assign it to a new dotted name:
-
-```lambda
-let o1.x = 123, o1.add = fn y -> + this.x y in
-let o2.x = 456, o2.add = o1.add in
-console.log (o2.add 321)  # prints 777
-```
+The example above prints `hello!`.
 
 ## Exceptions
 
@@ -376,38 +338,38 @@ Any [value](#data) may be thrown (and possibly caught) as an exception.
 Throwing an exception in Lambda is as easy as:
 
 ```lambda
-throw "The error xyz happened."
+throw 'The error xyz happened.'
 ```
 
 Using JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) is recommended because it will give you extra information such as the stack trace to the point the exception was thrown:
 
 ```lambda
-throw Error "The error xyz happened."
+throw Error 'The error xyz happened.'
 ```
 
 You can then refer to a thrown value inside a `catch` expression using the `error` keyword, like this:
 
 ```lambda
-try <expression-that-might-throw>
-catch console.log error
+try <expression-that-may-throw>
+catch console.log {error}
 ```
 
 You might also want to add a `finally` clause:
 
 ```lambda
 try <expression-that-might-throw>
-catch console.log error
-finally console.log "This is printed anyway."
+catch console.log {error}
+finally console.log 'This is printed anyway.'
 ```
 
 Or omit the `catch` part:
 
 ```lambda
 try <expression-that-might-throw>
-finally console.log "This is always printed."
+finally console.log {'This is always printed.'}
 ```
 
-Remember that, just like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
+Just like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
 
 ## Lists and higher order functions
 
