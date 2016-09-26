@@ -351,7 +351,7 @@ console.log {object.field1 + '+' + object.field2 + '=' + object.add}  # prints 3
 
 Any [value](#data) may be thrown (and possibly caught) as an exception.
 
-Throwing an exception in Lambda is as easy as:
+The following throws a string:
 
 ```lambda
 throw 'The error xyz happened.'
@@ -363,7 +363,7 @@ Using JavaScript's [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScri
 throw new Error {'The error xyz happened.'}
 ```
 
-You can then refer to a thrown value inside a `catch` expression using the `error` keyword, like this:
+You can then refer to a thrown value inside a `catch` expression using the `error` keyword:
 
 ```lambda
 try <expression-that-may-throw>
@@ -385,7 +385,7 @@ try <expression-that-might-throw>
 finally console.log {'This is always printed.'}
 ```
 
-Just like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
+Like in JavaScript, **`catch` expressions cannot differentiate among different types of exceptions**. A `catch` expression catches anything the corresponding `try` expression may throw.
 
 ## Lists and higher order functions
 
@@ -407,63 +407,18 @@ TBD
 
 ## [To iterate is human, to recurse is divine](https://quotabl.es/quotes/50349)
 
-If you look at [Functions](#functions) you will notice we only talked about _anonymous_ functions. Lambda's syntax to define a function simply doesn't have a place to put the name.
+To achieve iteration, Lambda provides a [fixed point combinator](https://en.wikipedia.org/wiki/Fixed-point_combinator) called `fix`.
 
-We can use the `let` statement to assign the function to a variable so that we can later call it by name, like this:
-
-```lambda
-let sum = fn x, y -> x + y in
-console.log {sum 13 45} # prints 58
-```
-
-That's great, but what if we need to implement a *recursive* function, i.e. a function that calls itself inside its body?
-
-We need to use its name inside its body.
-
-As a basic example we might want to implement a recursive version of the [factorial](http://en.wikipedia.org/wiki/Factorial) function.
-
-If we wanted to compute and print the factorial of 5 (which is 120) we might think of this:
-
-```lambda
-let factorial = fn n ->
-	if < n 1
-	then 1
-	else * n (factorial (- n 1)) in
-
-console.log (factorial 5)
-```
-
-But nope, it won't work; the `let` statement will not let you use the defined name outside of the `in` part, so you can't use it in the initialization expression.
-
-The predefined `fix` function solves the problem allowing one to build recursive functions. All we need to do is to define a function that receives its... "recursive version" as its first argument. `fix` will do the rest and pass the recursive function to our first argument.
-
-Example:
+The following example is a recursive factorial:
 
 ```lambda
 fix fn f, n ->
-	if < n 1
+	if n < 1
 	then 1
-	else * n (f (- n 1))
+	else n * f (n - 1)
 ```
 
-Now we can write this:
-
-```lambda
-let factorial = fix fn f, n ->
-	if < n 1
-	then 1
-	else * n (f (- n 1)) in
-
-console.log (factorial 5)
-```
-
-which will definitely work.
-
-`fix` is a so-called "fixed point combinator". If you are curious about how it works you can find more information [here](http://en.wikipedia.org/wiki/Y_combinator).
-
-![](Recursive_shades.gif)
-
-Wondering what that has to do with the [famous startup accelerator](http://www.ycombinator.com/) in Silicon Valley? As far as I know, [Paul Graham](http://www.paulgraham.com/), its founder, is a functional programming enthusiast.
+While `fix` is very easy to implement as a [Z combinator](https://en.wikipedia.org/wiki/Fixed-point_combinator#Strict_fixed_point_combinator), the type system would not be able to give it a type. For this reason `fix` is provided as a predefined term whose type is arbitrarily defined as the most generic type that satisfies the fix-point equation: _∀T . (T → T) → T_.
 
 ## Types
 
