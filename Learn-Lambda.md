@@ -489,7 +489,7 @@ Trying to provide those types ourselves, doing it for every possible reusable pi
 
 As you might have noticed, each Lambda program may only be made up of exactly one expression. This expression can span whatever number of lines of code and can include several different statements, including `let`, `if`, or `try`, but there can be only one.
 
-So what can you do if, for example, all you want to do is three consecutive console prints, like in the following JavaScript program?
+Let's say you need to run subsequent statements that cause side effects and you want to be able to rely on the correct order of the side effects, as in the following JavaScript example:
 
 ```javascript
 console.log('hello 1');
@@ -497,19 +497,19 @@ console.log('hello 2');
 console.log('hello 3');
 ```
 
-While this can be achieved in several ways in Lambda, the recommended one is using a basic [monad](https://en.wikipedia.org/wiki/Monad_(functional_programming)).
-
-Our monad will be a function called `main` that lets us apply an indefinite number of arguments. Each argument can be the result of an expression that we compute in place, so that we can write programs that compute any number of expressions instead of just one.
-
-In code:
+In Lambda this can be achieved using the predefined `seq` term:
 
 ```lambda
-let main = fix fn f, x -> f in
+seq
+  (console.log {'hello 1'})
+  (console.log {'hello 2'})
+  (console.log {'hello 3'})
+```
 
-main
-	(console.log "hello 1")
-	(console.log "hello 2")
-	(console.log "hello 3")
+`seq` has the following definition:
+
+```lambda
+fix fn f, x -> f
 ```
 
 Left associativity guarantees the expressions are evaluated in order.
@@ -523,6 +523,6 @@ hello 3
 closure
 ```
 
-The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see "[Set up](#set-up)"). The result is a closure because this is what the `main` monad produces to work correctly.
+The final `closure` message is the string representation of the result of the whole program, as it is always printed by the interpreter (see "[Set up](#set-up)"). The result is a closure because this is what `seq` produces to work correctly.
 
 This extra `closure` print will not appear when the program is compiled and then run in a JavaScript interpreter.
