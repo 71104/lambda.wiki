@@ -268,9 +268,7 @@ console.log('hello', 'world');
 
 ## `let` and objects
 
-The `let` statement allows you to create variables and assign values to them.
-
-Here is an example `let` statement:
+The `let` statement allows you to create variables and assign values to them:
 
 ```lambda
 let s = 'hello, world!' in console.log {s}
@@ -313,6 +311,18 @@ console.log {user}
 ```
 
 The above example will print something like `{ name: { first: 'John', last: 'Doe' }, age: 35, sex: 'M' }`, which is a JavaScript object containing some fields, including a nested object with other fields.
+
+Using this syntax you can extend any value by adding fields to it:
+
+```lambda
+let x = 5,
+    x.double = 10,
+    x.triple = 15,
+    x.is_even = false
+in
+
+{x, x.double, x.triple, x.is_even}  # {5, 10, 15, false}
+```
 
 ### Methods and `this`
 
