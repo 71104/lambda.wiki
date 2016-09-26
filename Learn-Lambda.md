@@ -21,6 +21,7 @@ You can also integrate the Lambda interpreter and transpiler in your own JavaScr
 - [Functions](#functions)
 - [Let and objects](#let-and-objects)
   - [Methods and `this`](#methods-and-this)
+- [Classes?](#classes)
 - [Exceptions](#exceptions)
 - [Lists and higher order functions](#lists-and-higher-order-functions)
 - [To iterate is human, to recurse is divine](#to-iterate-is-human-to-recurse-is-divine)
