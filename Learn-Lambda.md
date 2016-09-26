@@ -90,38 +90,17 @@ console.log {'hello, world!'} # this is another one
 
 Lambda uses the following data types (_T_ indicates a generic type):
 
-| Type                   | Name        | Description                                                     |
-| ---------------------- | ----------- | --------------------------------------------------------------- |
-| undefined              | `undefined` | The value `undefined`                                           |
-| booleans               | `boolean`   | `true` and `false`                                              |
-| complex numbers        | `complex`   | [Complex numbers](http://en.wikipedia.org/wiki/Complex_number)  |
-| real numbers           | `real`      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)       |
-| Integers               | `integer`   | [Integer numbers](https://en.wikipedia.org/wiki/Integer)        |
-| Naturals               | `natural`   | [Natural numbers](https://en.wikipedia.org/wiki/Natural_number) |
-| Strings                | `string`    | Sequences of Unicode (UTF-16) characters                        |
-| Lists                  | `T*`        | Sequences of many elements of the same type                     |
-| Closures               | `T => T`    | Function references                                             |
-
-A closure is a function reference. For those who don't know, this means you can pass functions as parameters to other functions and return a function as the result of another function.
-
-For example, this is what you do in JavaScript when you register a [jQuery](http://jquery.com/) event handler:
-
-```javascript
-$("button#my-button").on("click", function (event) {
-	window.alert("Clicked!");
-});
-```
-
-The second argument to the `on` method is a closure, or function reference.
-
-The equivalent Lambda code would be:
-
-```lambda
-($ {'button#my-button'}).on {'click' fn event ->
-	window.alert {'Clicked!'}}
-```
-
-See [Functions](#functions) for more information about functions.
+| Type            | Name        | Description                                                     |
+| --------------- | ----------- | --------------------------------------------------------------- |
+| undefined       | `undefined` | The value `undefined`                                           |
+| booleans        | `boolean`   | `true` and `false`                                              |
+| complex numbers | `complex`   | [Complex numbers](http://en.wikipedia.org/wiki/Complex_number)  |
+| real numbers    | `real`      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)       |
+| Integers        | `integer`   | [Integer numbers](https://en.wikipedia.org/wiki/Integer)        |
+| Naturals        | `natural`   | [Natural numbers](https://en.wikipedia.org/wiki/Natural_number) |
+| Strings         | `string`    | Sequences of Unicode (UTF-16) characters                        |
+| Lists           | `T*`        | Sequences of many elements of the same type                     |
+| Closures        | `T => T`    | Function references                                             |
 
 ## Operators
 
