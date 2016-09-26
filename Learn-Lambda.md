@@ -78,9 +78,7 @@ If you use [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/) you might 
 
 ## Comments
 
-Lambda has single-line comments only, and they start with the hash symbol (`#`) like in Python.
-
-Example:
+Lambda has single-line comments only and they start with the hash symbol (`#`), like in Python:
 
 ```lambda
 # this is a comment
